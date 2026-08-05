@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恒光便携显示器兼容设备查询</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e0e0e0;
+        }
+
+        .logo {
+            font-size: 56px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        button {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.3);
+        }
+
+        .result {
+            display: none;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result.compatible {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .result.incompatible {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .result-icon {
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-details {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 15px;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: bold;
+        }
+
+        .tips {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .tips h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .tips ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips li {
+            padding: 9px 0;
+            padding-left: 28px;
+            position: relative;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .tips li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #11998e;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .quick-links {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-link {
+            padding: 9px 16px;
+            background: #e8e8e8;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #ddd;
+        }
+
+        .quick-link:hover {
+            background: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🖥️</div>
+            <h1>恒光便携显示器兼容查询</h1>
+            <p class="subtitle">输入设备型号，快速查询兼容性</p>
+            <span class="brand-badge">恒光科技 HG-Peripheral</span>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="deviceInput" placeholder="输入设备型号，如：iPhone 15 Pro" 
+                   onkeypress="if(event.key==='Enter') checkDevice()">
+            <button onclick="checkDevice()">查询</button>
+        </div>
+
+        <div id="result" class="result">
+            <div class="result-icon" id="resultIcon">✅</div>
+            <div class="result-title" id="resultTitle">设备兼容</div>
+            <div class="result-details">
+                <div class="result-row">
+                    <span class="result-label">设备类型</span>
+                    <span id="deviceType">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">品牌</span>
+                    <span id="deviceBrand">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">推荐连接</span>
+                    <span id="connection">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips">
+            <h3>💡 快速查询示例</h3>
+            <div class="quick-links">
+                <span class="quick-link" onclick="quickQuery('iPhone 15 Pro')">iPhone 15 Pro</span>
+                <span class="quick-link" onclick="quickQuery('华为Mate 60')">华为Mate 60</span>
+                <span class="quick-link" onclick="quickQuery('MacBook Pro')">MacBook Pro</span>
+                <span class="quick-link" onclick="quickQuery('Switch')">Nintendo Switch</span>
+                <span class="quick-link" onclick="quickQuery('小米14')">小米14</span>
+                <span class="quick-link" onclick="quickQuery('三星S24')">三星S24</span>
+                <span class="quick-link" onclick="quickQuery('Steam Deck')">Steam Deck</span>
+                <span class="quick-link" onclick="quickQuery('iPad Pro')">iPad Pro</span>
+                <span class="quick-link" onclick="quickQuery('MateBook')">MateBook</span>
+                <span class="quick-link" onclick="quickQuery('PS5')">PS5</span>
+            </div>
+        </div>
+
+        <div class="tips">
+            <h3>📋 兼容说明</h3>
+            <ul>
+                <li>2019年后发布的Type-C旗舰手机基本兼容</li>
+                <li>所有带HDMI或Type-C接口的笔记本完全兼容</li>
+                <li>iPhone 15及以上版本支持Type-C直连</li>
+                <li>Switch、Steam Deck、ROG Ally等掌机支持Type-C直连</li>
+                <li>PS4/PS5、Xbox等主机需使用HDMI连接</li>
+                <li>部分设备可能需要额外供电适配器</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>恒光便携显示器兼容查询工具</strong></p>
+            <p>支持 15+ 手机品牌 | 主流笔记本 | 平板 | 游戏设备</p>
+            <p style="margin-top: 8px;">© 2026 恒光科技 HG-Peripheral</p>
+        </div>
+    </div>
+
+    <script>
+        function checkDevice() {
+            const input = document.getElementById('deviceInput');
+            const device = input.value.trim();
+            
+            if (!device) {
+                alert('请输入设备型号');
+                return;
+            }
+
+            const result = analyzeDevice(device);
+            showResult(result);
+        }
+
+        function quickQuery(device) {
+            document.getElementById('deviceInput').value = device;
+            checkDevice();
+        }
+
+        function analyzeDevice(device) {
+            const deviceUpper = device.toUpperCase();
+            
+            // 手机品牌规则
+            const phoneRules = [
+                { brand: '华为', patterns: ['华为', 'HUAWEI', 'PURA', 'P\\d{2}', 'MATE\\d{2}'] },
+                { brand: '三星', patterns: ['三星', 'SAMSUNG', 'GALAXY', 'NOTE\\d', 'Z FOLD', 'Z FLIP'] },
+                { brand: '苹果', patterns: ['IPHONE', '苹果'] },
+                { brand: '小米', patterns: ['小米', 'XIAOMI', 'REDMI', 'MI\\s*\\d'] },
+                { brand: 'OPPO', patterns: ['OPPO', 'FIND\\s*[XN]?\\d', 'RENO'] },
+                { brand: 'vivo', patterns: ['VIVO', 'X\\d{2}', 'IQOO', 'X FOLD'] },
+                { brand: '荣耀', patterns: ['荣耀', 'HONOR', 'MAGIC'] },
+                { brand: '一加', patterns: ['一加', 'ONEPLUS'] },
+                { brand: 'realme', patterns: ['REALME'] },
+                { brand: '魅族', patterns: ['魅族', 'MEIZU'] },
+                { brand: 'ROG', patterns: ['ROG\\s*PHONE'] },
+                { brand: '索尼', patterns: ['SONY', 'XPERIA'] },
+                { brand: '谷歌', patterns: ['GOOGLE', 'PIXEL'] },
+                { brand: '摩托罗拉', patterns: ['MOTOROLA', 'MOTO\\s*[XYZ]?'] },
+                { brand: '努比亚', patterns: ['努比亚', 'NUBIA', '红魔', 'RED MAGIC', 'Z\\d{2}'] }
+            ];
+
+            // 笔记本关键词
+            const laptopKeywords = ['MACBOOK', 'THINKPAD', 'YOGA', 'XPS', 'SURFACE', 
+                                   'MATEBOOK', 'MAGICBOOK', 'IDEAPAD', 'PAVILION', 
+                                   'OMEN', 'LEGION', 'ROG', 'ZENBOOK', 'VIVOBOOK',
+                                   'SWIFT', 'ASPIRE', 'PREDATOR', 'NITRO', 'STEALTH',
+                                   'BLADE', '机械革命', '雷神', '神舟', '笔记本', 'BOOK'];
+
+            // 平板关键词
+            const tabletKeywords = ['IPAD', 'MATEPAD', 'GALAXY TAB', 'XIAOMI PAD', 
+                                   'VIVO PAD', 'OPPO PAD', '联想平板', '联想 PAD',
+                                   'SURFACE PRO', 'SURFACE GO', '掌玩', 'TABLET'];
+
+            // 游戏设备
+            const gameDevices = [
+                { name: 'SWITCH', desc: '任天堂Switch', connection: 'Type-C直连' },
+                { name: 'PS4', desc: '索尼PS4', connection: 'HDMI连接' },
+                { name: 'PS5', desc: '索尼PS5', connection: 'HDMI连接' },
+                { name: 'XBOX', desc: '微软Xbox', connection: 'HDMI连接' },
+                { name: 'STEAM DECK', desc: 'Steam Deck掌机', connection: 'Type-C直连' },
+                { name: 'ROG ALLY', desc: 'ROG Ally掌机', connection: 'Type-C直连' },
+                { name: 'LEGION GO', desc: '联想Legion Go掌机', connection: 'Type-C直连' }
+            ];
+
+            // 检查手机
+            for (const rule of phoneRules) {
+                for (const pattern of rule.patterns) {
+                    const regex = new RegExp(pattern, 'i');
+                    if (regex.test(device)) {
+                        return {
+                            compatible: true,
+                            type: '手机',
+                            brand: rule.brand,
+                            message: `${rule.brand}手机，支持Type-C视频输出`,
+                            connection: 'Type-C to Type-C线直连'
+                        };
+                    }
+                }
+            }
+
+            // 检查笔记本
+            for (const keyword of laptopKeywords) {
+                if (deviceUpper.includes(keyword)) {
+                    return {
+                        compatible: true,
+                        type: '笔记本电脑',
+                        brand: '主流品牌',
+                        message: '具备HDMI/Type-C接口，完全兼容',
+                        connection: 'Type-C一线通 或 HDMI连接'
+                    };
+                }
+            }
+
+            // 检查平板
+            for (const keyword of tabletKeywords) {
+                if (deviceUpper.includes(keyword)) {
+                    return {
+                        compatible: true,
+                        type: '平板电脑',
+                        brand: '主流品牌',
+                        message: '支持视频输出，兼容',
+                        connection: 'Type-C直连 或 Type-C转HDMI'
+                    };
+                }
+            }
+
+            // 检查游戏设备
+            for (const game of gameDevices) {
+                if (deviceUpper.includes(game.name)) {
+                    return {
+                        compatible: true,
+                        type: '游戏设备',
+                        brand: game.desc,
+                        message: `${game.desc}，完全兼容`,
+                        connection: game.connection
+                    };
+                }
+            }
+
+            // 通用判断
+            if (deviceUpper.includes('TYPE-C') || deviceUpper.includes('USB-C')) {
+                return {
+                    compatible: true,
+                    type: '通用设备',
+                    brand: '未知品牌',
+                    message: '具备Type-C接口，可能兼容（需确认支持DP Alt Mode）',
+                    connection: 'Type-C连接'
+                };
+            }
+
+            if (deviceUpper.includes('HDMI')) {
+                return {
+                    compatible: true,
+                    type: '通用设备',
+                    brand: '未知品牌',
+                    message: '具备HDMI接口，可连接',
+                    connection: 'HDMI连接'
+                };
+            }
+
+            // 无法识别
+            return {
+                compatible: false,
+                type: '未知',
+                brand: '未知',
+                message: '无法识别设备型号，请检查输入或咨询客服',
+                connection: '请咨询恒光科技客服'
+            };
+        }
+
+        function showResult(result) {
+            const resultDiv = document.getElementById('result');
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            
+            resultDiv.className = 'result show ' + (result.compatible ? 'compatible' : 'incompatible');
+            
+            icon.textContent = result.compatible ? '✅' : '❌';
+            title.textContent = result.compatible ? '设备兼容！' : '无法确认兼容性';
+            
+            document.getElementById('deviceType').textContent = result.type;
+            document.getElementById('deviceBrand').textContent = result.brand;
+            document.getElementById('connection').textContent = result.connection;
+
+            // 显示提示
+            if (!result.compatible) {
+                const tipsDiv = document.createElement('div');
+                tipsDiv.className = 'result-details';
+                tipsDiv.style.marginTop = '15px';
+                tipsDiv.innerHTML = `
+                    <div style="padding: 10px 0;">
+                        <strong>💡 建议：</strong>
+                    </div>
+                    <div style="font-size: 13px; line-height: 1.8;">
+                        1. 检查设备是否具备Type-C（支持视频输出）或HDMI接口<br>
+                        2. 确认设备发布年份（2019年后旗舰手机通常兼容）<br>
+                        3. 咨询恒光科技客服获取准确信息
+                    </div>
+                `;
+                resultDiv.appendChild(tipsDiv);
+            }
+        }
+
+        // 初始聚焦
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('deviceInput').focus();
+        });
+    </script>
+</body>
+</html>
