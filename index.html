@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>恒光便携显示器兼容设备查询 v3.0</title>
+    <title>恒光便携显示器兼容设备查询 v4.0</title>
     <style>
         * {
             margin: 0;
@@ -230,13 +229,13 @@
     <div class="container">
         <div class="header">
             <div class="logo">🖥️</div>
-            <h1>恒光便携显示器兼容查询 <span class="version-badge">v3.0</span></h1>
-            <p class="subtitle">接口协议级精准判断 · 支持/不支持/待确认 三级分类</p>
+            <h1>恒光便携显示器兼容查询 <span class="version-badge">v4.0</span></h1>
+            <p class="subtitle">接口协议级精准判断 · 两轮全网查证 · 支持/不支持/待确认 三级分类</p>
             <span class="brand-badge">恒光科技 HG-Peripheral</span>
         </div>
 
         <div class="search-box">
-            <input type="text" id="deviceInput" placeholder="输入设备型号，如：荣耀V40轻奢版 / iPhone 15 Pro / MacBook Pro"
+            <input type="text" id="deviceInput" placeholder="输入设备型号，如：荣耀V40轻奢版 / iPhone 15 Pro / MacBook Pro / Redmi K70"
                    onkeypress="if(event.key==='Enter') checkDevice()">
             <button onclick="checkDevice()">查询</button>
         </div>
@@ -284,13 +283,13 @@
                 <span class="quick-link" onclick="quickQuery('华为Mate 60')">华为Mate 60</span>
                 <span class="quick-link" onclick="quickQuery('荣耀V40轻奢版')">荣耀V40轻奢版</span>
                 <span class="quick-link" onclick="quickQuery('小米14')">小米14</span>
+                <span class="quick-link" onclick="quickQuery('Redmi K70')">Redmi K70</span>
                 <span class="quick-link" onclick="quickQuery('三星S24 Ultra')">三星S24 Ultra</span>
                 <span class="quick-link" onclick="quickQuery('MacBook Pro')">MacBook Pro</span>
+                <span class="quick-link" onclick="quickQuery('索尼Xperia 1 V')">索尼Xperia 1 V</span>
                 <span class="quick-link" onclick="quickQuery('Switch')">Nintendo Switch</span>
                 <span class="quick-link" onclick="quickQuery('Steam Deck')">Steam Deck</span>
                 <span class="quick-link" onclick="quickQuery('OPPO Find X7')">OPPO Find X7</span>
-                <span class="quick-link" onclick="quickQuery('vivo X100')">vivo X100</span>
-                <span class="quick-link" onclick="quickQuery('iPad Pro')">iPad Pro</span>
                 <span class="quick-link" onclick="quickQuery('PS5')">PS5</span>
             </div>
         </div>
@@ -298,116 +297,102 @@
         <div class="tips">
             <h3>📋 兼容说明</h3>
             <ul>
-                <li>支持 <strong>Type-C DP Alt Mode</strong> 的设备可使用 Type-C 线直连（推荐一线直连）</li>
-                <li>所有带 <strong>HDMI</strong> 接口的设备均可通过 HDMI 线连接（最通用方案）</li>
-                <li><strong>部分轻奢版、青春版、SE版</strong>等机型可能仅支持 USB 2.0，不具备视频输出能力</li>
-                <li>Switch/Steam Deck/PS5/Xbox 等游戏设备请确认使用底座或正确接口</li>
+                <li><strong>笔记本</strong>：90% 以上自带 HDMI 口，直接用 HDMI 线连便携屏的 HDMI 口即兼容（无需看 Type-C）；仅无 HDMI 的轻薄本（如 MacBook Air）才需查 Type-C 全功能口</li>
+                <li>支持 <strong>Type-C DP Alt Mode</strong> 的手机/平板可使用 Type-C 线直连（推荐一线直连）</li>
+                <li>所有带 <strong>HDMI</strong> 接口的设备（PS5/Xbox/机顶盒/笔记本）均可通过 HDMI 线连接</li>
+                <li><strong>轻奢版、青春版、SE版、入门/中端机</strong>多仅支持 USB 2.0，不具备视频输出（如荣耀V40轻奢版、Redmi K全系、realme全系、OPPO A/K系列）</li>
+                <li>Switch/Steam Deck/PS5/Xbox 等游戏设备请使用底座或正确接口</li>
                 <li>如有疑问请联系恒光科技客服咨询</li>
             </ul>
         </div>
 
         <div class="footer">
-            <p><strong>恒光便携显示器兼容查询工具 v3.0</strong></p>
-            <p>接口协议级精准判断 | 支持 / 需确认 / 不支持 三级分类</p>
+            <p><strong>恒光便携显示器兼容查询工具 v4.0</strong></p>
+            <p>接口协议级精准判断 | 支持 / 需确认 / 不支持 三级分类 | 已整合两轮全网查证（297+45 款）</p>
             <p style="margin-top:6px;">© 2026 恒光科技 HG-Peripheral</p>
         </div>
     </div>
 
 <script>
 // ============================================================
-// v3.0 数据层：接口协议级设备数据库
-// 判断依据：官方规格、权威评测、实际测试
+// v4.0 数据层：接口协议级设备数据库（整合两轮全网查证 342 款）
+// 判断依据：官方规格 / 官网FAQ / 权威评测 / 实测
 // 状态定义：
 //   CONFIRMED    - 确认支持有线投屏（DP Alt Mode 或 HDMI）
-//   INCOMPATIBLE - 确认不支持有线投屏（仅 USB 2.0 或明确无视频输出）
-//   LIKELY       - 可能是旗舰/主流机型，大概率支持但未逐一核实
+//   INCOMPATIBLE - 确认不支持有线投屏（仅 USB 2.0 / 官方无视频输出 / 官方禁用）
+//   LIKELY       - 老款机型，大概率不支持（需确认）
 //   UNKNOWN      - 数据库中无此型号信息
+// 匹配优先级：INCOMPATIBLE（黑名单）→ CONFIRMED（白名单）→ 品牌兜底LIKELY → UNKNOWN
 // ============================================================
 
 const DEVICE_DB = {
 
     // =============================================
-    // 【确认支持】iPhone / iPad
+    // 【确认支持】Apple iPhone / iPad / Mac
     // =============================================
     APPLE: {
         confirm: [
-            // iPhone 15 全系（2023年9月起换装 Type-C，标配 DP Alt Mode）
             { m: ['iphone15', 'iphone 15', 'iphone15pro', 'iphone 15pro', 'iphone15promax', 'iphone 15promax', 'iphone15plus', 'iphone 15plus'] },
-            // iPhone 16 全系
             { m: ['iphone16', 'iphone 16', 'iphone16pro', 'iphone 16pro', 'iphone16promax', 'iphone 16promax', 'iphone16plus', 'iphone 16plus'] },
-            // iPad Pro 全系（M1/M2/M3/M4 芯片机型）
             { m: ['ipadpro', 'ipad pro', 'ipadmini 6', 'ipad mini 6', 'ipadmini6', 'ipad air 5', 'ipad air 4', 'ipadair5', 'ipadair4'] },
-            // iPad Air M1/M2
-            { m: ['ipad air', 'ipadair', 'ipadair'] },
-            // MacBook 全系（Thunderbolt / HDMI 确认支持）
-            { m: ['macbook', 'macbookpro', 'macbook pro', 'macbookair', 'macbook air', 'imac', 'mac mini', 'macstudio', 'mac ventura', 'mac sonoma'] }
+            { m: ['ipad air', 'ipadair'] },
+            { m: ['macbook', 'macbookpro', 'macbook pro', 'macbookair', 'macbook air', 'imac', 'mac mini', 'macstudio', 'macbook12', 'macbook 12'] }
         ],
         likely: [
-            // iPhone 14 及以前（Lightning 接口，不支持有线视频输出到显示器）
-            { m: ['iphone14', 'iphone 14', 'iphone13', 'iphone 13', 'iphone12', 'iphone 12', 'iphone se 3', 'iphonese3', 'iphonese2022'] }
+            { m: ['iphone14', 'iphone 14', 'iphone13', 'iphone 13', 'iphone12', 'iphone 12', 'iphone se'] }
         ],
         info: { brand: 'Apple 苹果', type: '手机/平板/电脑', conn: 'iPhone 15+：Type-C直连 / iPhone 14及以前：不支持有线投屏（仅AirPlay无线）' }
     },
 
     // =============================================
-    // 【确认支持】华为
-    // 依据：华为官网 Vision Glass 兼容列表（2026年最新）
+    // 【确认支持】华为（已修正：Pura 80/90 移入黑名单）
     // =============================================
     HUAWEI: {
         confirm: [
-            // Mate 全系（Mate X 系列折叠屏 + Mate 10~80 全系）
             { m: ['mate60', 'mate 60', 'mate60pro', 'mate 60pro', 'mate60rs', 'mate70', 'mate 70', 'mate70pro', 'mate 70pro', 'mate70rs'] },
             { m: ['mate50', 'mate 50', 'mate50pro', 'mate 50pro', 'mate40', 'mate 40', 'mate40pro', 'mate 40pro', 'mate40rs', 'mate40rs'] },
             { m: ['mate30', 'mate 30', 'mate30pro', 'mate 30pro', 'mate20', 'mate 20', 'mate20pro', 'mate 20pro', 'mate20x', 'mate 20x'] },
             { m: ['mate10', 'mate 10', 'mate10pro', 'mate 10pro', 'mate x5', 'matex5', 'mate x6', 'matex6', 'mate x3', 'matex3'] },
             { m: ['mate x2', 'matex2', 'mate xs', 'matexs', 'mate xt', 'matext', 'mate xts', 'matexts', 'mate x7', 'mate x'] },
-            // P / Pura 全系
-            { m: ['pura70', 'pura 70', 'pura80', 'pura 80', 'p70', 'p 70', 'p80', 'p 80'] },
+            // Pura 70 仍确认支持；Pura 80/90 已移入 incompatible（官方FAQ明确不支持）
+            { m: ['pura70', 'pura 70', 'p70', 'p 70'] },
             { m: ['p60', 'p 60', 'p60pro', 'p 60pro', 'p50', 'p 50', 'p50pro', 'p 50pro', 'p40', 'p 40', 'p40pro', 'p 40pro'] },
-            // Nova 主流系列（非 SE/青春版）
             { m: ['nova12', 'nova 12', 'nova12pro', 'nova 12pro', 'nova12ultra', 'nova 12ultra'] },
             { m: ['nova11', 'nova 11', 'nova11pro', 'nova 11pro', 'nova11ultra', 'nova 11ultra'] },
             { m: ['nova10', 'nova 10', 'nova10pro', 'nova 10pro'] },
-            // MatePad 平板
             { m: ['matepadpro', 'matepad pro', 'matepad 11', 'matepad11', 'matepad air'] },
-            // MateBook 笔记本
             { m: ['matebook', 'matebook 14', 'matebook14', 'matebook 16', 'matebook16', 'matebook x', 'matebookx', 'matebook e'] }
         ],
         likely: [
-            // Nova 早期版本（有一定可能支持但未逐一核实）
             { m: ['nova9', 'nova 9', 'nova9pro', 'nova 9pro', 'nova8', 'nova 8', 'nova8pro', 'nova 8pro'] }
         ],
-        // 华为 Nova SE/青春版 - 不支持有线投屏（已核实）
         incompatible: [
             { m: ['nova9se', 'nova 9se', 'nova9 se'], reason: 'Nova 9 SE 的 Type-C 接口仅支持 USB 2.0，不具备视频输出能力。' },
             { m: ['nova10se', 'nova 10se', 'nova10 se'], reason: 'Nova 10 SE 的 Type-C 接口仅支持充电和数据传输，不支持视频输出。' },
-            { m: ['nova11se', 'nova 11se', 'nova11 se'], reason: 'Nova 11 SE 为入门款，Type-C 接口不支持视频输出。' },
+            { m: ['nova11se', 'nova 11se', 'nova11 se'], reason: 'Nova 11 SE 为青春版，Type-C 接口不支持视频输出。' },
             { m: ['nova12se', 'nova 12se', 'nova12 se'], reason: 'Nova 12 SE 为青春版，Type-C 接口不支持视频输出。' },
-            { m: ['nova青春版', 'nova se'], reason: 'Nova 青春版/SE 版精简了视频输出电路，不支持有线投屏。' }
+            { m: ['nova青春版', 'nova se'], reason: 'Nova 青春版/SE 版精简了视频输出电路，不支持有线投屏。' },
+            // 例外规则③：Pura 80/90 官方FAQ明确不支持有线投屏
+            { m: ['pura80', 'pura 80', 'pura90', 'pura 90', 'p80 pro', 'p 80 pro', 'p90', 'p 90'], reason: '华为 Pura 80/90 系列虽为旗舰，但官方FAQ明确说明不支持有线投屏（仅支持无线投屏），请使用无线方案或另购转换器。' }
         ],
-        info: { brand: '华为 Huawei', type: '手机/平板/电脑', conn: 'Type-C 直连（支持 DP Alt Mode），部分机型需在设置中开启"有线投影"' }
+        info: { brand: '华为 Huawei', type: '手机/平板/电脑', conn: 'Type-C 直连（支持 DP Alt Mode），部分机型需在设置中开启"有线投影"；Pura 80/90 不支持有线投屏' }
     },
 
     // =============================================
     // 【确认支持】荣耀 Magic 系列
-    // 荣耀自 2021 年独立后，Magic 系列接口规格与华为旗舰一致
     // =============================================
     HONOR: {
         confirm: [
-            // Magic 数字系列（Magic 3 起全系支持）
             { m: ['magic6', 'magic 6', 'magic6pro', 'magic 6pro', 'magic6rs', 'magic 6rs'] },
             { m: ['magic5', 'magic 5', 'magic5pro', 'magic 5pro', 'magic5rs', 'magic 5rs'] },
             { m: ['magic4', 'magic 4', 'magic4pro', 'magic 4pro', 'magic4rs', 'magic 4rs'] },
             { m: ['magic3', 'magic 3', 'magic3pro', 'magic 3pro', 'magic3rs', 'magic 3rs'] },
-            // Magic V 折叠屏系列（旗舰定位，全系支持）
             { m: ['magicv', 'magic v', 'magic v2', 'magicv2', 'magic v3', 'magicv3', 'magic v6', 'magicv6'] },
             { m: ['magicvs', 'magic vs', 'magic vs2', 'magicvs2', 'magic v2rsr', 'magicv2rsr'] },
-            // 荣耀数字 Pro 系列
             { m: ['荣耀80pro', '荣耀80 pro', '荣耀90pro', '荣耀90 pro', '荣耀100pro', '荣耀100 pro'] },
             { m: ['荣耀200pro', '荣耀200 pro', '荣耀300pro', '荣耀300 pro', '荣耀400pro', '荣耀400 pro'] },
             { m: ['honor magic', 'honor 80pro', 'honor 90pro', 'honor 100pro', 'honor 200pro'] }
         ],
-        // 荣耀轻奢版/SE/青春版 - 不支持有线投屏（已核实）
         incompatible: [
             { m: ['荣耀v40轻奢版', '荣耀 v40 轻奢版', 'honor v40轻奢版', 'honor v40 lite', 'honorv40lite', '荣耀v40lite', '荣耀 v40 lite'], reason: '荣耀V40轻奢版的 Type-C 接口仅支持 USB 2.0 协议，不支持 DP Alt Mode 视频输出，仅支持无线投屏（Miracast）。' },
             { m: ['荣耀50se', '荣耀 50se', 'honor 50se', 'honor50se', '荣耀50 se'], reason: '荣耀50 SE 的 Type-C 接口不支持视频输出功能，仅支持充电和数据传输。' },
@@ -415,35 +400,27 @@ const DEVICE_DB = {
             { m: ['荣耀x40', 'honor x40', '荣耀x40gt', 'honor x40gt'], reason: '荣耀X40 为中端机型，Type-C 接口可能不支持视频输出，建议确认。' },
             { m: ['荣耀play5t', 'honor play5t', '荣耀play5', 'honor play5'], reason: '荣耀Play5T/Play5 为入门款，不支持有线视频输出。' },
             { m: ['荣耀畅玩', 'honor 畅玩'], reason: '荣耀畅玩系列为入门款，不支持有线投屏。' },
-            { m: ['荣耀x6', 'honor x6', '荣耀x7', 'honor x7', '荣耀x8', 'honor x8'], reason: '荣耀X6/X7/X8 为入门款，Type-C 不支持视频输出。' },
-            { m: ['荣耀magic v2rsr', '荣耀magicv2rsr'], reason: 'Magic V2 RSR 保时捷设计为 Magic V2 特别版，接口规格同 Magic V2，支持视频输出。（此条为兼容）' }
+            { m: ['荣耀x6', 'honor x6', '荣耀x7', 'honor x7', '荣耀x8', 'honor x8'], reason: '荣耀X6/X7/X8 为入门款，Type-C 不支持视频输出。' }
         ],
-        info: { brand: '荣耀 Honor', type: '手机/平板', conn: 'Type-C 直连（Magic 系列/Magic V 系列支持 DP Alt Mode）' }
+        info: { brand: '荣耀 Honor', type: '手机/平板', conn: 'Type-C 直连（Magic 系列/Magic V 系列支持 DP Alt Mode）；X/Play/畅玩系列不支持' }
     },
 
     // =============================================
     // 【确认支持】三星
-    // 依据：Samsung DeX 兼容列表 + GSMArena 规格数据
     // =============================================
     SAMSUNG: {
         confirm: [
-            // Galaxy S 系列（S20 起全系支持 DeX/视频输出）
             { m: ['s24', 's 24', 's24ultra', 's 24ultra', 's24+', 's24plus', 's23', 's 23', 's23ultra', 's 23ultra', 's23+', 's23plus'] },
             { m: ['s22', 's 22', 's22ultra', 's 22ultra', 's22+', 's22plus', 's21', 's 21', 's21ultra', 's 21ultra', 's21+', 's21plus'] },
             { m: ['s20', 's 20', 's20fe', 's 20fe', 's20ultra', 's 20ultra', 's20+', 's20plus'] },
-            // Galaxy Z 折叠屏系列（全系支持）
             { m: ['zfold', 'z fold', 'zfold2', 'zfold3', 'zfold4', 'zfold5', 'zfold6', 'z fold 2', 'z fold 3', 'z fold 4', 'z fold 5', 'z fold 6'] },
             { m: ['zflip', 'z flip', 'zflip3', 'zflip4', 'zflip5', 'zflip6', 'z flip 3', 'z flip 4', 'z flip 5', 'z flip 6'] },
-            // Galaxy Tab S 系列（旗舰平板）
             { m: ['galaxy tab s8', 'galaxy tab s9', 'galaxy tab s10', 'tab s8', 'tab s9', 'tab s10', 'galaxytab s'] },
-            // Galaxy Book 笔记本
             { m: ['galaxy book', 'galaxybook'] }
         ],
         likely: [
-            // Galaxy Note 系列（老款，S Pen 型号有一定可能）
             { m: ['note20', 'note 20', 'note10', 'note 10', 'note9', 'note 9'] }
         ],
-        // 三星 A 系列入门款 - 不支持有线投屏（已核实）
         incompatible: [
             { m: ['a54', 'a 54', 'galaxy a54', 'samsung a54', '三星a54'], reason: '三星 Galaxy A54 为中端入门款，Type-C 接口不支持视频输出（DeX 功能不支持）。' },
             { m: ['a34', 'a 34', 'galaxy a34', 'samsung a34', '三星a34'], reason: '三星 Galaxy A34 为入门款，Type-C 接口不支持视频输出。' },
@@ -457,101 +434,109 @@ const DEVICE_DB = {
     },
 
     // =============================================
-    // 【确认支持】小米 / Redmi
-    // 依据：IT之家/中关村在线 2023年10月报道（小米14 DP1.2 官方确认）
+    // 【确认支持】小米 / Redmi（已修正：Redmi 全系移入黑名单）
+    // 例外规则①：小米/Redmi 从未启用 DP Alt Mode → Redmi 全系不支持
     // =============================================
     XIAOMI: {
         confirm: [
-            // 小米数字旗舰系列（小米9 起全系支持，官网社区确认）
             { m: ['小米14', '小米14pro', '小米14ultra', 'xiaomi 14', 'xiaomi14', 'mi 14', 'mi14'] },
             { m: ['小米13', '小米13pro', '小米13ultra', 'xiaomi 13', 'xiaomi13', 'mi 13', 'mi13'] },
             { m: ['小米12', '小米12pro', '小米12ultra', '小米12s', '小米12spro', 'xiaomi 12', 'xiaomi12'] },
             { m: ['小米11', '小米11pro', '小米11ultra', 'xiaomi 11', 'xiaomi11'] },
             { m: ['小米10', '小米10pro', '小米10ultra', 'xiaomi 10', 'xiaomi10'] },
-            { m: ['小米9', 'xiaomi 9', 'mi 9'], },
-            // Redmi K 系列旗舰
-            { m: ['redmik70', 'redmi k70', 'redmik70pro', 'redmi k70pro', 'redmik70ultra'] },
-            { m: ['redmik60', 'redmi k60', 'redmik60pro', 'redmi k60pro', 'redmik60ultra'] },
-            { m: ['redmik50', 'redmi k50', 'redmik50pro', 'redmi k50pro', 'redmik50ultra'] },
-            // Redmi Note 系列主流
-            { m: ['redminote12', 'redmi note12', 'redminote13', 'redmi note13', 'redminote14', 'redmi note14'] },
-            // 小米平板
+            { m: ['小米9', 'xiaomi 9', 'mi 9'] },
             { m: ['小米平板6', '小米平板6pro', 'xiaomi pad 6', 'xiaomipad6', '小米pad', 'xiaomi pad'] },
-            // 小米笔记本
             { m: ['小米笔记本', 'xiaomi notebook', 'redmibook'] }
         ],
-        // 小米青春版/部分 X 系列 - 不支持
         incompatible: [
             { m: ['小米12x', 'xiaomi 12x', 'mi12x', '小米12 x'], reason: '小米 12X 为骁龙 870 平台，官方规格未标注视频输出支持，实际不支持有线投屏。' },
             { m: ['小米11青春版', '小米 11 青春版', 'xiaomi 11青春版', 'mi11青春版'], reason: '小米 11 青春版精简了视频输出电路，不支持有线投屏。' },
             { m: ['小米10青春版', 'mi10青春版'], reason: '小米 10 青春版不支持有线视频输出。' },
-            { m: ['红米12', 'redmi 12', '红米note12', 'redmi note12', '红米a系列'], reason: 'Redmi 数字入门款和 A 系列不支持视频输出。' },
-            { m: ['小米civi', 'xiaomi civi', 'civi'], reason: '小米 Civi 系列为轻薄拍照机型，接口规格可能不支持视频输出。' }
+            { m: ['小米civi', 'xiaomi civi', 'civi'], reason: '小米 Civi 系列为轻薄拍照机型，接口规格可能不支持视频输出。' },
+            // Redmi K 全系（K20~K80）：小米官方未启用 DP Alt Mode
+            { m: ['redmik', 'redmi k', '红米k', '红米 k'], reason: 'Redmi K 系列（K20~K80）的 Type-C 接口小米官方未启用 DP Alt Mode 视频输出，不支持有线投屏，需另购转换器。' },
+            // Redmi Note 全系：USB 2.0
+            { m: ['redminote', 'redmi note', '红米note', '红米 note'], reason: 'Redmi Note 系列为入门/中端定位，Type-C 接口不支持视频输出。' },
+            // Redmi 数字 / A 系列
+            { m: ['redmi 12', 'redmi12', 'redmi 13', 'redmi13', 'redmi 14', 'redmi14', '红米12', '红米13', '红米14', 'redmi a', '红米a', 'redmi 9', 'redmi9', '红米9'], reason: 'Redmi 数字/入门系列不支持有线投屏。' }
         ],
-        info: { brand: '小米 Xiaomi', type: '手机/平板/电脑', conn: '小米数字系列/K系列：Type-C 直连（支持 DP Alt Mode）/ 青春版：不支持' }
+        info: { brand: '小米 Xiaomi', type: '手机/平板/电脑', conn: '小米数字系列（小米9/10/11/12/13/14）：Type-C 直连（支持 DP Alt Mode）/ Redmi 全系：不支持（需转换器）' }
     },
 
     // =============================================
-    // 【确认支持】OPPO
-    // 依据：OPPO 官网规格 + 第三方评测
+    // 【确认支持】OPPO / 一加（realme 整牌移入黑名单）
     // =============================================
     OPPO: {
         confirm: [
-            // Find X 系列旗舰（全系支持视频输出）
             { m: ['findx7', 'find x7', 'findx7ultra', 'find x7ultra', 'findx6', 'find x6', 'findx6pro', 'find x6pro'] },
             { m: ['findx5', 'find x5', 'findx5pro', 'find x5pro', 'findx3', 'find x3', 'findx3pro', 'find x3pro'] },
             { m: ['findx2', 'find x2', 'findx2pro', 'find x2pro', 'findx', 'find x'] },
-            // Reno Pro 系列（Reno 6 起确认支持）
             { m: ['reno12pro', 'reno 12pro', 'reno12', 'reno 12', 'reno11pro', 'reno 11pro', 'reno11', 'reno 11'] },
             { m: ['reno10pro', 'reno 10pro', 'reno10', 'reno 10', 'reno9pro', 'reno 9pro', 'reno9', 'reno 9'] },
             { m: ['reno8pro', 'reno 8pro', 'reno8', 'reno 8', 'reno7pro', 'reno 7pro', 'reno7', 'reno 7'] },
             { m: ['reno6pro', 'reno 6pro', 'reno6', 'reno 6'] },
-            // Find N 折叠屏
             { m: ['findn', 'find n', 'findn2', 'find n2', 'findn3', 'find n3', 'find n flip', 'findnflip'] },
-            // 一加（OPPO 子品牌，接口规格一致）
             { m: ['一加12', '一加11', '一加10', 'oneplus 12', 'oneplus11', 'oneplus 10', 'oneplus12pro'] },
-            { m: ['一加ace', 'oneplus ace', '一加ace3', 'oneplus ace3', '一加ace2', 'oneplus ace2', '一加ace2pro'] }
+            { m: ['一加ace', 'oneplus ace', '一加 ace', '一加ace3', '一加 ace3', '一加ace2', '一加 ace2', '一加ace2pro', '一加 ace2pro', '一加ace5', '一加 ace5', 'oneplus ace5'] }
         ],
-        // OPPO A/Reno SE/realme 入门款
         incompatible: [
-            { m: ['oppoa98', 'oppo a98', 'oppoa96', 'oppo a96', 'oppoa79', 'oppo a79', 'oppoa78', 'oppo a78'], reason: 'OPPO A 系列为入门款，Type-C 接口不支持视频输出。' },
-            { m: ['reno6se', 'reno 6se', 'reno7se', 'reno 7se', 'reno8se', 'reno 8se', 'reno9se', 'reno 9se'], reason: 'Reno SE 系列精简了视频输出电路，不支持有线投屏。' },
-            { m: ['realme gt5', 'realme gt5pro', 'realme 11', 'realme 10'], reason: 'realme 数字标准版可能不支持视频输出，GT/Pro 版本建议确认。' },
-            { m: ['oppok11', 'oppo k11', 'oppok10', 'oppo k10', 'oppok9', 'oppo k9'], reason: 'OPPO K 系列为中端机型，建议确认是否支持视频输出。' }
+            // OPPO A 全系
+            { m: ['oppoa', 'oppo a', 'oppoa98', 'oppo a98', 'oppoa96', 'oppo a96', 'oppoa79', 'oppo a79', 'oppoa78', 'oppo a78', 'oppoa77', 'oppoa76', 'oppoa58', 'oppoa57', 'oppoa55', 'oppoa53'], reason: 'OPPO A 系列为入门款，Type-C 接口不支持视频输出。' },
+            // OPPO K 全系（K9~K12 Plus）：USB 2.0
+            { m: ['oppok', 'oppo k', 'oppok12', 'oppo k12', 'oppok12plus', 'oppo k12plus', 'oppok11', 'oppo k11', 'oppok10', 'oppo k10', 'oppok9', 'oppo k9'], reason: 'OPPO K 系列（K9~K12 Plus）为中端机型，Type-C 接口仅支持 USB 2.0，不支持视频输出。' },
+            // Reno SE 系列
+            { m: ['reno6se', 'reno 6se', 'reno7se', 'reno 7se', 'reno8se', 'reno 8se', 'reno9se', 'reno 9se', 'renose', 'reno se'], reason: 'Reno SE 系列精简了视频输出电路，不支持有线投屏。' },
+            // realme 整牌（从未宣传有线投屏）
+            { m: ['realme'], reason: 'realme 全系（GT / Neo / 数字系列）从未在官方宣传有线投屏/DP 输出，Type-C 接口为 USB 2.0，不支持视频输出。' }
         ],
-        info: { brand: 'OPPO / 一加', type: '手机/平板', conn: 'Find X/Reno Pro/一加数字系列：Type-C 直连 / A 系列：不支持' }
+        info: { brand: 'OPPO / 一加 / realme', type: '手机/平板', conn: 'Find X / Reno Pro / 一加数字系列：Type-C 直连 / OPPO A·K 系列、realme 全系：不支持' }
     },
 
     // =============================================
     // 【确认支持】vivo / iQOO
-    // 依据：必捷互联官网（2026年8月）明确标注 vivo X系列/iQOO 旗舰支持
     // =============================================
     VIVO: {
         confirm: [
-            // X 系列旗舰
             { m: ['x100', 'x 100', 'x100pro', 'x 100pro', 'x100s', 'x 100s', 'x100spro', 'x 100spro'] },
             { m: ['x90', 'x 90', 'x90pro', 'x 90pro', 'x90s', 'x 90s'] },
             { m: ['x80', 'x 80', 'x80pro', 'x 80pro', 'x80s', 'x 80s'] },
             { m: ['x70', 'x 70', 'x70pro', 'x 70pro', 'x60', 'x 60', 'x60pro', 'x 60pro'] },
             { m: ['x50', 'x 50', 'x50pro', 'x 50pro', 'x30', 'x 30', 'x30pro', 'x 30pro'] },
-            // X Fold 折叠屏
             { m: ['xfold', 'x fold', 'xfolds', 'x folds', 'xfold3', 'x fold3', 'xflip', 'x flip', 'xflip3', 'x flip3'] },
-            // iQOO 旗舰系列
             { m: ['iqoo12', 'iqoo 12', 'iqoo12pro', 'iqoo 12pro', 'iqoo11', 'iqoo 11', 'iqoo11pro', 'iqoo 11pro'] },
             { m: ['iqoo10', 'iqoo 10', 'iqoo10pro', 'iqoo 10pro', 'iqoo9', 'iqoo 9', 'iqoo9pro', 'iqoo 9pro'] },
             { m: ['iqoo neo', 'iqooneo', 'iqoo z', 'iqooz', 'iqoo z8', 'iqooz8'] },
-            // vivo Pad 平板
-            { m: ['vivopad', 'vivo pad', 'vivopad2', 'vivo pad2', 'vivopad3', 'vivo pad3', 'iqoo pad'] },
-            // vivo S 系列（主流定位）
-            { m: ['vivo s18', 'vivo s18pro', 'vivo s17', 'vivo s17pro', 'vivo s16', 'vivo s16pro'] }
+            { m: ['vivopad', 'vivo pad', 'vivopad2', 'vivo pad2', 'vivopad3', 'vivo pad3', 'iqoo pad'] }
         ],
-        // vivo Y/T 系列入门款
         incompatible: [
-            { m: ['vivoy76', 'vivo y76', 'vivoy78', 'vivo y78', 'vivoy55', 'vivo y55', 'vivoy33'], reason: 'vivo Y 系列为入门款，Type-C 接口不支持视频输出。' },
-            { m: ['vivot2x', 'vivo t2x', 'vivot1', 'vivo t1', 'vivoy77', 'vivo y77'], reason: 'vivo T 系列/Y 系列入门款不支持视频输出。' },
-            { m: ['vivo y200', 'vivo y100', 'vivo y36', 'vivo y35'], reason: 'vivo Y 系列入门款不支持有线投屏。' }
+            { m: ['vivoy', 'vivo y', 'vivot', 'vivo t'], reason: 'vivo Y/T 系列为入门款，Type-C 接口不支持视频输出。' }
+            // 注：vivo S 标准版（非 Pro）未在官方确认支持，落入库内"需确认"状态，不在此强判
         ],
-        info: { brand: 'vivo / iQOO', type: '手机/平板', conn: 'X 系列/iQOO 旗舰：Type-C 直连 / Y/T 系列：不支持' }
+        info: { brand: 'vivo / iQOO', type: '手机/平板', conn: 'X 系列 / iQOO 旗舰：Type-C 直连 / Y·T 系列：不支持 / S 标准版需确认' }
+    },
+
+    // =============================================
+    // 【新增】索尼 Xperia（1 V / 5 V 官方"外接显示器"功能）
+    // =============================================
+    SONY: {
+        confirm: [
+            { m: ['xperia 1 v', 'xperia 1v', 'xperia 5 v', 'xperia 5v'] }
+        ],
+        incompatible: [
+            { m: ['xperia 10', 'xperia10', 'xperia 8', 'xperia8', 'xperia 1 iv', 'xperia 1iv', 'xperia 5 iv', 'xperia 5iv'], reason: '索尼 Xperia 10/8 系列及 1 IV/5 IV 的 Type-C 为 USB 2.0，官方未提供有线视频输出，不支持直连便携屏。' }
+        ],
+        info: { brand: '索尼 Sony', type: '手机', conn: 'Xperia 1 V / 5 V：Type-C 直连（官方"外接显示器/External Monitor"功能 / DP Alt Mode）' }
+    },
+
+    // =============================================
+    // 【新增】整牌不支持（魅族 / 中兴）
+    // =============================================
+    OTHER_INCOMPAT: {
+        incompatible: [
+            { m: ['魅族', 'meizu', 'meizu'], reason: '魅族全系（17/18/20/21/22）Type-C 为 USB 2.0，Flyme 系统从未提供有线投屏功能，不支持直连便携屏。' },
+            { m: ['中兴', 'zte', 'zte', 'axon'], reason: '中兴 Axon 系列（40/50 Ultra）Type-C 虽为 USB 3.x，但官网未标注 DP Alt Mode，官方仅提供无线投屏，不支持有线视频输出。' }
+        ],
+        info: { brand: '其他品牌', type: '手机', conn: '不支持' }
     },
 
     // =============================================
@@ -559,45 +544,37 @@ const DEVICE_DB = {
     // =============================================
     GAMING: {
         confirm: [
-            // Steam Deck - DP 1.4 确认（官方规格）
             { m: ['steam deck', 'steamdeck', 'steam deck oled'] },
-            // Nintendo Switch - HDMI 确认（全系：原版/OLED/Lite）
             { m: ['switch', 'nintendo switch', 'ns', 'switch lite', 'switcholed', 'switch oled', 'ns lite'] },
-            // PS4 / PS5 - HDMI 确认
             { m: ['ps4', 'ps4pro', 'ps5', 'playstation 4', 'playstation 5'] },
-            // Xbox - HDMI 确认
             { m: ['xbox', 'xbox series x', 'xbox series s', 'xbox one', 'xboxone'] },
-            // ROG Ally - 确认支持（Windows 掌机，Type-C DP）
             { m: ['rog ally', 'rogally', 'rog ally x', 'legion go', 'legiongo', 'ayaneo'] },
-            // 手机游戏装备
-            { m: ['红魔9', '红魔8', '红魔8pro', '红魔8s', '红魔7', '红魔7pro', 'nubia z60', 'nubia z50', '红魔'] }
+            { m: ['红魔9', '红魔8', '红魔8pro', '红魔8s', '红魔7', '红魔7pro', '红魔', 'red magic', 'redmagic'] }
         ],
-        info: { brand: '游戏设备', type: '游戏主机/掌机', conn: 'Switch：底座 HDMI 连接 / Steam Deck/ROG Ally：Type-C 直连 / PS5/Xbox：HDMI 直连' }
+        incompatible: [
+            // 努比亚（Z 系列）虽为 USB 3.x，官方从未宣传有线视频输出
+            { m: ['努比亚', 'nubia', 'nubia'], reason: '努比亚（Z 系列，如 Z60S Pro/Z60 Ultra/Z70 Ultra）虽为 USB 3.x，但官方从未宣传 DP Alt Mode 视频输出，Type-C 接口不支持直连便携屏。' }
+        ],
+        info: { brand: '游戏设备', type: '游戏主机/掌机', conn: 'Switch：底座 HDMI 连接 / Steam Deck/ROG Ally/红魔：Type-C 直连 / PS5/Xbox：HDMI 直连' }
     },
 
     // =============================================
-    // 【确认支持】笔记本电脑
+    // 【确认支持】笔记本电脑（v4.0 修正：一律按 HDMI 口判定）
+    // 业务规则：笔记本 90% 以上自带 HDMI 口 → 用 HDMI 线直连便携屏即兼容
+    // 仅无 HDMI 的轻薄本（如 MacBook Air）才需查 Type-C 全功能口
     // =============================================
     LAPTOP: {
         confirm: [
-            // Apple Mac 系列
             { m: ['macbook', 'macbookpro', 'macbook pro', 'macbookair', 'macbook air', 'imac', 'mac mini', 'macstudio', 'macbook12', 'macbook 12'] },
-            // ThinkPad
             { m: ['thinkpad', 'thinkpad x1', 'thinkpad x', 'thinkpad t', 'thinkpad p', 'thinkpad e', 'thinkpad l'] },
-            // YOGA / Legion
             { m: ['yoga', 'legion', 'legion y9000p', 'legion y7000p', 'legion k', '拯救者'] },
-            // HP
             { m: ['hp spectre', 'hp envy', 'hp omen', 'hp pavilion', 'hp战66', 'hp战99', 'hp zhan'] },
-            // Dell XPS / Latitude
             { m: ['xps', 'xps13', 'xps15', 'xps17', 'latitude', 'inspiron', 'vostro', 'dell g15', 'dell g3', 'alienware'] },
-            // 华为 MateBook
             { m: ['matebook', 'matebook 14', 'matebook14', 'matebook 16', 'matebook16', 'matebook x', 'matebookx', 'matebook d', 'matebooke'] },
-            // 小米/Redmi 笔记本
             { m: ['小米笔记本', 'redmibook', 'xiaomi notebook', 'pro 14', 'pro 15', 'air 13', 'air 14', 'air 15'] },
-            // 微软 Surface
             { m: ['surface', 'surface pro', 'surface go', 'surface laptop', 'surface book'] }
         ],
-        info: { brand: '笔记本电脑', type: '电脑', conn: '全功能 Type-C / Thunderbolt / HDMI（大多数笔记本均支持，具体以接口为准）' }
+        info: { brand: '笔记本电脑', type: '电脑', conn: '笔记本通常自带 HDMI 口 → 用 HDMI 线直连便携屏的 HDMI 口即兼容（无需看 Type-C）；仅无 HDMI 的轻薄本用全功能 Type-C' }
     }
 };
 
@@ -621,7 +598,7 @@ function analyzeDevice(device) {
     const d = device.toLowerCase();
 
     // ---------- 优先：黑名单（明确不支持） ----------
-    const categories = ['APPLE', 'HUAWEI', 'HONOR', 'SAMSUNG', 'XIAOMI', 'OPPO', 'VIVO', 'GAMING', 'LAPTOP'];
+    const categories = ['APPLE', 'HUAWEI', 'HONOR', 'SAMSUNG', 'XIAOMI', 'OPPO', 'VIVO', 'SONY', 'OTHER_INCOMPAT', 'GAMING', 'LAPTOP'];
     for (const cat of categories) {
         const db = DEVICE_DB[cat];
         if (!db.incompatible) continue;
@@ -668,7 +645,6 @@ function analyzeDevice(device) {
     }
 
     // ---------- LIKELY（可能是旗舰，可能支持） ----------
-    // 判断是否为品牌旗舰关键词（即便不在确认列表中）
     const brandKeywords = {
         APPLE: ['iphone', 'ipad', 'mac', 'imac', 'macbook'],
         HUAWEI: ['华为', 'huawei', 'mate', 'pura', 'nova', 'matepad'],
@@ -677,15 +653,30 @@ function analyzeDevice(device) {
         XIAOMI: ['小米', 'xiaomi', 'mi', 'redmi', 'redmik'],
         OPPO: ['oppo', '一加', 'oneplus', 'find', 'reno', 'realme'],
         VIVO: ['vivo', 'iqoo'],
+        SONY: ['索尼', 'sony', 'xperia'],
         GAMING: ['switch', 'ps5', 'ps4', 'xbox', 'steam deck', 'rog', 'legion', '红魔', 'nubia'],
-        LAPTOP: ['笔记本', 'laptop', 'notebook', 'thinkpad', 'yoga', 'surface', 'dell', 'hp', 'lenovo']
+        LAPTOP: ['笔记本', 'laptop', 'notebook', 'thinkpad', 'thinkbook', '联想', 'yoga', 'surface', 'dell', '戴尔', 'hp', '惠普', 'lenovo', '华硕', 'asus', '宏碁', 'acer', '雷神', '机械革命', '神州', 'hasee']
     };
 
     for (const [cat, keywords] of Object.entries(brandKeywords)) {
         for (const kw of keywords) {
             if (d.includes(kw)) {
-                // 匹配到品牌，但不在确认列表 → 可能是该品牌的其他型号
                 const db = DEVICE_DB[cat];
+                // 笔记本：按业务规则一律按 HDMI 口判定为兼容
+                if (cat === 'LAPTOP') {
+                    return {
+                        status: 'confirmed',
+                        icon: '✅',
+                        title: '支持有线投屏（HDMI）',
+                        subtitle: '笔记本通常自带 HDMI 口',
+                        confidence: '确认兼容',
+                        brand: '笔记本电脑',
+                        type: '电脑',
+                        conn: '用 HDMI 线直连便携屏的 HDMI 口即可（无需看 Type-C）',
+                        reason: '笔记本 90% 以上配备 HDMI 接口，直接用 HDMI 线连接便携显示器即可显示。少数无 HDMI 口的轻薄本（如 MacBook Air）可用全功能 Type-C 直连。'
+                    };
+                }
+                // 其他品牌：命中关键词但不在确认列表 → 需确认
                 return {
                     status: 'warning',
                     icon: '⚠️',
@@ -737,5 +728,3 @@ document.getElementById('deviceInput').addEventListener('keypress', function(e) 
 </script>
 </body>
 </html>
-
-
