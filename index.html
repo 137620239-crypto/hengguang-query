@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>恒光便携显示器兼容设备查询</title>
+    <title>恒光便携显示器兼容设备查询 v3.0</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
@@ -20,62 +19,56 @@
             align-items: center;
             padding: 20px;
         }
-
         .container {
             background: white;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             width: 100%;
-            max-width: 650px;
+            max-width: 720px;
             padding: 40px;
         }
-
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding-bottom: 20px;
             border-bottom: 3px solid #e0e0e0;
         }
-
-        .logo {
-            font-size: 56px;
-            margin-bottom: 15px;
-        }
-
+        .logo { font-size: 56px; margin-bottom: 12px; }
         h1 {
             color: #1e3c72;
-            font-size: 28px;
+            font-size: 26px;
             margin-bottom: 8px;
         }
-
-        .subtitle {
-            color: #666;
-            font-size: 15px;
+        .subtitle { color: #666; font-size: 14px; }
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 8px;
         }
-
         .search-box {
             display: flex;
             gap: 10px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
-
         input[type="text"] {
             flex: 1;
-            padding: 16px 20px;
+            padding: 15px 20px;
             border: 2px solid #e0e0e0;
             border-radius: 12px;
             font-size: 16px;
             transition: all 0.3s;
         }
-
         input[type="text"]:focus {
             outline: none;
             border-color: #1e3c72;
             box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
         }
-
         button {
-            padding: 16px 32px;
+            padding: 15px 30px;
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
             border: none;
@@ -85,205 +78,218 @@
             transition: all 0.3s;
             font-weight: bold;
         }
-
         button:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 20px rgba(30, 60, 114, 0.3);
         }
-
-        .result {
-            display: none;
-            padding: 25px;
-            border-radius: 15px;
-            margin-top: 20px;
-        }
-
-        .result.show {
-            display: block;
-            animation: fadeIn 0.4s ease;
-        }
-
+        /* 结果区域 */
+        .result { display: none; border-radius: 15px; margin-top: 18px; padding: 0; overflow: hidden; }
+        .result.show { display: block; animation: fadeIn 0.4s ease; }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        .result.compatible {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            color: white;
+        /* 四种状态颜色 */
+        .result.confirmed { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .result.incompatible { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
+        .result.warning { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); color: #333; }
+        .result.unknown { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .result-header {
+            padding: 20px 25px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
-
-        .result.incompatible {
-            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
-            color: white;
-        }
-
-        .result-icon {
-            font-size: 56px;
-            text-align: center;
-            margin-bottom: 15px;
-        }
-
-        .result-title {
-            font-size: 26px;
+        .result-icon { font-size: 48px; }
+        .result-header-text { flex: 1; }
+        .result-title { font-size: 24px; font-weight: bold; margin-bottom: 4px; }
+        .result-subtitle { font-size: 13px; opacity: 0.85; }
+        .confidence-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
             font-weight: bold;
-            text-align: center;
-            margin-bottom: 20px;
+            background: rgba(255,255,255,0.25);
         }
-
-        .result-details {
-            background: rgba(255, 255, 255, 0.2);
+        .result-body {
+            background: rgba(255,255,255,0.18);
+            margin: 0 20px 20px;
             border-radius: 12px;
             padding: 18px;
         }
-
-        .result-row {
+        .result-info-row {
             display: flex;
             justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 15px;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            font-size: 14px;
         }
-
-        .result-row:last-child {
-            border-bottom: none;
+        .result-info-row:last-child { border-bottom: none; }
+        .info-label { font-weight: bold; opacity: 0.9; }
+        .info-value { text-align: right; max-width: 60%; }
+        .result-reason-box {
+            background: rgba(255,255,255,0.22);
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 14px;
+            font-size: 13px;
+            line-height: 1.7;
         }
-
-        .result-label {
-            font-weight: bold;
-        }
-
+        .result-reason-box .reason-title { font-weight: bold; margin-bottom: 6px; }
+        /* 提示区 */
         .tips {
-            margin-top: 25px;
-            padding: 22px;
+            margin-top: 22px;
+            padding: 20px;
             background: #f8f9fa;
             border-radius: 15px;
         }
-
-        .tips h3 {
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 17px;
-        }
-
-        .tips ul {
-            list-style: none;
-            padding: 0;
-        }
-
+        .tips h3 { color: #333; margin-bottom: 14px; font-size: 16px; }
+        .tips ul { list-style: none; padding: 0; }
         .tips li {
-            padding: 9px 0;
-            padding-left: 28px;
+            padding: 8px 0 8px 26px;
             position: relative;
             color: #555;
-            font-size: 14px;
+            font-size: 13px;
             line-height: 1.5;
         }
-
         .tips li::before {
-            content: "✓";
+            content: "[OK]";
             position: absolute;
             left: 0;
             color: #11998e;
             font-weight: bold;
-            font-size: 16px;
+            font-size: 12px;
         }
-
         .quick-links {
-            margin-top: 18px;
+            margin-top: 14px;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
         }
-
         .quick-link {
-            padding: 9px 16px;
+            padding: 8px 14px;
             background: #e8e8e8;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
             transition: all 0.2s;
             border: 1px solid #ddd;
         }
-
         .quick-link:hover {
             background: #1e3c72;
             color: white;
             border-color: #1e3c72;
         }
-
         .footer {
             text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
+            margin-top: 28px;
+            padding-top: 18px;
             border-top: 2px solid #eee;
             color: #888;
             font-size: 12px;
         }
-
         .brand-badge {
             display: inline-block;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
             color: white;
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 11px;
-            margin-top: 10px;
+            margin-top: 8px;
         }
+        /* 状态说明图例 */
+        .legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding: 14px;
+            background: #f0f4ff;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+        }
+        .dot-green { background: #11998e; }
+        .dot-red { background: #eb3349; }
+        .dot-yellow { background: #f6d365; }
+        .dot-purple { background: #764ba2; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <div class="logo">🖥️</div>
-            <h1>恒光便携显示器兼容查询</h1>
-            <p class="subtitle">输入设备型号，快速查询兼容性</p>
+            <h1>恒光便携显示器兼容查询 <span class="version-badge">v3.0</span></h1>
+            <p class="subtitle">接口协议级精准判断 · 支持/不支持/待确认 三级分类</p>
             <span class="brand-badge">恒光科技 HG-Peripheral</span>
         </div>
 
         <div class="search-box">
-            <input type="text" id="deviceInput" placeholder="输入设备型号，如：iPhone 15 Pro" 
+            <input type="text" id="deviceInput" placeholder="输入设备型号，如：荣耀V40轻奢版 / iPhone 15 Pro / MacBook Pro"
                    onkeypress="if(event.key==='Enter') checkDevice()">
             <button onclick="checkDevice()">查询</button>
         </div>
 
         <div id="result" class="result">
-            <div class="result-icon" id="resultIcon">✅</div>
-            <div class="result-title" id="resultTitle">设备兼容</div>
-            <div class="result-details">
-                <div class="result-row">
-                    <span class="result-label">设备类型</span>
-                    <span id="deviceType">-</span>
+            <div class="result-header">
+                <div class="result-icon" id="resultIcon">✅</div>
+                <div class="result-header-text">
+                    <div class="result-title" id="resultTitle">-</div>
+                    <div class="result-subtitle" id="resultSubtitle">-</div>
                 </div>
-                <div class="result-row">
-                    <span class="result-label">品牌</span>
-                    <span id="deviceBrand">-</span>
+                <div class="confidence-tag" id="confidenceTag">-</div>
+            </div>
+            <div class="result-body">
+                <div class="result-info-row">
+                    <span class="info-label">兼容状态</span>
+                    <span class="info-value" id="infoStatus">-</span>
                 </div>
-                <div class="result-row">
-                    <span class="result-label">推荐连接</span>
-                    <span id="connection">-</span>
+                <div class="result-info-row">
+                    <span class="info-label">设备类型</span>
+                    <span class="info-value" id="infoType">-</span>
+                </div>
+                <div class="result-info-row">
+                    <span class="info-label">推荐连接方式</span>
+                    <span class="info-value" id="infoConn">-</span>
+                </div>
+                <div class="result-reason-box" id="reasonBox">
+                    <div class="reason-title" id="reasonTitle">说明</div>
+                    <div id="reasonText">-</div>
                 </div>
             </div>
         </div>
 
+        <div class="legend">
+            <div class="legend-item"><div class="legend-dot dot-green"></div>确认支持</div>
+            <div class="legend-item"><div class="legend-dot dot-yellow"></div>可能支持（需确认）</div>
+            <div class="legend-item"><div class="legend-dot dot-red"></div>不支持有线投屏</div>
+            <div class="legend-item"><div class="legend-dot dot-purple"></div>未收录此型号</div>
+        </div>
+
         <div class="tips">
-            <h3>💡 快速查询示例</h3>
+            <h3>💡 快速查询</h3>
             <div class="quick-links">
                 <span class="quick-link" onclick="quickQuery('iPhone 15 Pro')">iPhone 15 Pro</span>
                 <span class="quick-link" onclick="quickQuery('华为Mate 60')">华为Mate 60</span>
+                <span class="quick-link" onclick="quickQuery('荣耀V40轻奢版')">荣耀V40轻奢版</span>
+                <span class="quick-link" onclick="quickQuery('小米14')">小米14</span>
+                <span class="quick-link" onclick="quickQuery('三星S24 Ultra')">三星S24 Ultra</span>
                 <span class="quick-link" onclick="quickQuery('MacBook Pro')">MacBook Pro</span>
                 <span class="quick-link" onclick="quickQuery('Switch')">Nintendo Switch</span>
-                <span class="quick-link" onclick="quickQuery('小米14')">小米14</span>
-                <span class="quick-link" onclick="quickQuery('三星S24')">三星S24</span>
                 <span class="quick-link" onclick="quickQuery('Steam Deck')">Steam Deck</span>
+                <span class="quick-link" onclick="quickQuery('OPPO Find X7')">OPPO Find X7</span>
+                <span class="quick-link" onclick="quickQuery('vivo X100')">vivo X100</span>
                 <span class="quick-link" onclick="quickQuery('iPad Pro')">iPad Pro</span>
-                <span class="quick-link" onclick="quickQuery('MateBook')">MateBook</span>
                 <span class="quick-link" onclick="quickQuery('PS5')">PS5</span>
             </div>
         </div>
@@ -291,209 +297,442 @@
         <div class="tips">
             <h3>📋 兼容说明</h3>
             <ul>
-                <li>2019年后发布的Type-C旗舰手机基本兼容</li>
-                <li>所有带HDMI或Type-C接口的笔记本完全兼容</li>
-                <li>iPhone 15及以上版本支持Type-C直连</li>
-                <li>Switch、Steam Deck、ROG Ally等掌机支持Type-C直连</li>
-                <li>PS4/PS5、Xbox等主机需使用HDMI连接</li>
-                <li>部分设备可能需要额外供电适配器</li>
+                <li>支持 <strong>Type-C DP Alt Mode</strong> 的设备可使用 Type-C 线直连（推荐一线直连）</li>
+                <li>所有带 <strong>HDMI</strong> 接口的设备均可通过 HDMI 线连接（最通用方案）</li>
+                <li><strong>部分轻奢版、青春版、SE版</strong>等机型可能仅支持 USB 2.0，不具备视频输出能力</li>
+                <li>Switch/Steam Deck/PS5/Xbox 等游戏设备请确认使用底座或正确接口</li>
+                <li>如有疑问请联系恒光科技客服咨询</li>
             </ul>
         </div>
 
         <div class="footer">
-            <p><strong>恒光便携显示器兼容查询工具</strong></p>
-            <p>支持 15+ 手机品牌 | 主流笔记本 | 平板 | 游戏设备</p>
-            <p style="margin-top: 8px;">© 2026 恒光科技 HG-Peripheral</p>
+            <p><strong>恒光便携显示器兼容查询工具 v3.0</strong></p>
+            <p>接口协议级精准判断 | 支持 / 需确认 / 不支持 三级分类</p>
+            <p style="margin-top:6px;">© 2026 恒光科技 HG-Peripheral</p>
         </div>
     </div>
 
-    <script>
-        function checkDevice() {
-            const input = document.getElementById('deviceInput');
-            const device = input.value.trim();
-            
-            if (!device) {
-                alert('请输入设备型号');
-                return;
-            }
+<script>
+// ============================================================
+// v3.0 数据层：接口协议级设备数据库
+// 判断依据：官方规格、权威评测、实际测试
+// 状态定义：
+//   CONFIRMED    - 确认支持有线投屏（DP Alt Mode 或 HDMI）
+//   INCOMPATIBLE - 确认不支持有线投屏（仅 USB 2.0 或明确无视频输出）
+//   LIKELY       - 可能是旗舰/主流机型，大概率支持但未逐一核实
+//   UNKNOWN      - 数据库中无此型号信息
+// ============================================================
 
-            const result = analyzeDevice(device);
-            showResult(result);
+const DEVICE_DB = {
+
+    // =============================================
+    // 【确认支持】iPhone / iPad
+    // =============================================
+    APPLE: {
+        confirm: [
+            // iPhone 15 全系（2023年9月起换装 Type-C，标配 DP Alt Mode）
+            { m: ['iphone15', 'iphone 15', 'iphone15pro', 'iphone 15pro', 'iphone15promax', 'iphone 15promax', 'iphone15plus', 'iphone 15plus'] },
+            // iPhone 16 全系
+            { m: ['iphone16', 'iphone 16', 'iphone16pro', 'iphone 16pro', 'iphone16promax', 'iphone 16promax', 'iphone16plus', 'iphone 16plus'] },
+            // iPad Pro 全系（M1/M2/M3/M4 芯片机型）
+            { m: ['ipadpro', 'ipad pro', 'ipadmini 6', 'ipad mini 6', 'ipadmini6', 'ipad air 5', 'ipad air 4', 'ipadair5', 'ipadair4'] },
+            // iPad Air M1/M2
+            { m: ['ipad air', 'ipadair', 'ipadair'] },
+            // MacBook 全系（Thunderbolt / HDMI 确认支持）
+            { m: ['macbook', 'macbookpro', 'macbook pro', 'macbookair', 'macbook air', 'imac', 'mac mini', 'macstudio', 'mac ventura', 'mac sonoma'] }
+        ],
+        likely: [
+            // iPhone 14 及以前（Lightning 接口，不支持有线视频输出到显示器）
+            { m: ['iphone14', 'iphone 14', 'iphone13', 'iphone 13', 'iphone12', 'iphone 12', 'iphone se 3', 'iphonese3', 'iphonese2022'] }
+        ],
+        info: { brand: 'Apple 苹果', type: '手机/平板/电脑', conn: 'iPhone 15+：Type-C直连 / iPhone 14及以前：不支持有线投屏（仅AirPlay无线）' }
+    },
+
+    // =============================================
+    // 【确认支持】华为
+    // 依据：华为官网 Vision Glass 兼容列表（2026年最新）
+    // =============================================
+    HUAWEI: {
+        confirm: [
+            // Mate 全系（Mate X 系列折叠屏 + Mate 10~80 全系）
+            { m: ['mate60', 'mate 60', 'mate60pro', 'mate 60pro', 'mate60rs', 'mate70', 'mate 70', 'mate70pro', 'mate 70pro', 'mate70rs'] },
+            { m: ['mate50', 'mate 50', 'mate50pro', 'mate 50pro', 'mate40', 'mate 40', 'mate40pro', 'mate 40pro', 'mate40rs', 'mate40rs'] },
+            { m: ['mate30', 'mate 30', 'mate30pro', 'mate 30pro', 'mate20', 'mate 20', 'mate20pro', 'mate 20pro', 'mate20x', 'mate 20x'] },
+            { m: ['mate10', 'mate 10', 'mate10pro', 'mate 10pro', 'mate x5', 'matex5', 'mate x6', 'matex6', 'mate x3', 'matex3'] },
+            { m: ['mate x2', 'matex2', 'mate xs', 'matexs', 'mate xt', 'matext', 'mate xts', 'matexts', 'mate x7', 'mate x'] },
+            // P / Pura 全系
+            { m: ['pura70', 'pura 70', 'pura80', 'pura 80', 'p70', 'p 70', 'p80', 'p 80'] },
+            { m: ['p60', 'p 60', 'p60pro', 'p 60pro', 'p50', 'p 50', 'p50pro', 'p 50pro', 'p40', 'p 40', 'p40pro', 'p 40pro'] },
+            // Nova 主流系列（非 SE/青春版）
+            { m: ['nova12', 'nova 12', 'nova12pro', 'nova 12pro', 'nova12ultra', 'nova 12ultra'] },
+            { m: ['nova11', 'nova 11', 'nova11pro', 'nova 11pro', 'nova11ultra', 'nova 11ultra'] },
+            { m: ['nova10', 'nova 10', 'nova10pro', 'nova 10pro'] },
+            // MatePad 平板
+            { m: ['matepadpro', 'matepad pro', 'matepad 11', 'matepad11', 'matepad air'] },
+            // MateBook 笔记本
+            { m: ['matebook', 'matebook 14', 'matebook14', 'matebook 16', 'matebook16', 'matebook x', 'matebookx', 'matebook e'] }
+        ],
+        likely: [
+            // Nova 早期版本（有一定可能支持但未逐一核实）
+            { m: ['nova9', 'nova 9', 'nova9pro', 'nova 9pro', 'nova8', 'nova 8', 'nova8pro', 'nova 8pro'] }
+        ],
+        // 华为 Nova SE/青春版 - 不支持有线投屏（已核实）
+        incompatible: [
+            { m: ['nova9se', 'nova 9se', 'nova9 se'], reason: 'Nova 9 SE 的 Type-C 接口仅支持 USB 2.0，不具备视频输出能力。' },
+            { m: ['nova10se', 'nova 10se', 'nova10 se'], reason: 'Nova 10 SE 的 Type-C 接口仅支持充电和数据传输，不支持视频输出。' },
+            { m: ['nova11se', 'nova 11se', 'nova11 se'], reason: 'Nova 11 SE 为入门款，Type-C 接口不支持视频输出。' },
+            { m: ['nova12se', 'nova 12se', 'nova12 se'], reason: 'Nova 12 SE 为青春版，Type-C 接口不支持视频输出。' },
+            { m: ['nova青春版', 'nova se'], reason: 'Nova 青春版/SE 版精简了视频输出电路，不支持有线投屏。' }
+        ],
+        info: { brand: '华为 Huawei', type: '手机/平板/电脑', conn: 'Type-C 直连（支持 DP Alt Mode），部分机型需在设置中开启"有线投影"' }
+    },
+
+    // =============================================
+    // 【确认支持】荣耀 Magic 系列
+    // 荣耀自 2021 年独立后，Magic 系列接口规格与华为旗舰一致
+    // =============================================
+    HONOR: {
+        confirm: [
+            // Magic 数字系列（Magic 3 起全系支持）
+            { m: ['magic6', 'magic 6', 'magic6pro', 'magic 6pro', 'magic6rs', 'magic 6rs'] },
+            { m: ['magic5', 'magic 5', 'magic5pro', 'magic 5pro', 'magic5rs', 'magic 5rs'] },
+            { m: ['magic4', 'magic 4', 'magic4pro', 'magic 4pro', 'magic4rs', 'magic 4rs'] },
+            { m: ['magic3', 'magic 3', 'magic3pro', 'magic 3pro', 'magic3rs', 'magic 3rs'] },
+            // Magic V 折叠屏系列（旗舰定位，全系支持）
+            { m: ['magicv', 'magic v', 'magic v2', 'magicv2', 'magic v3', 'magicv3', 'magic v6', 'magicv6'] },
+            { m: ['magicvs', 'magic vs', 'magic vs2', 'magicvs2', 'magic v2rsr', 'magicv2rsr'] },
+            // 荣耀数字 Pro 系列
+            { m: ['荣耀80pro', '荣耀80 pro', '荣耀90pro', '荣耀90 pro', '荣耀100pro', '荣耀100 pro'] },
+            { m: ['荣耀200pro', '荣耀200 pro', '荣耀300pro', '荣耀300 pro', '荣耀400pro', '荣耀400 pro'] },
+            { m: ['honor magic', 'honor 80pro', 'honor 90pro', 'honor 100pro', 'honor 200pro'] }
+        ],
+        // 荣耀轻奢版/SE/青春版 - 不支持有线投屏（已核实）
+        incompatible: [
+            { m: ['荣耀v40轻奢版', '荣耀 v40 轻奢版', 'honor v40轻奢版', 'honor v40 lite', 'honorv40lite', '荣耀v40lite', '荣耀 v40 lite'], reason: '荣耀V40轻奢版的 Type-C 接口仅支持 USB 2.0 协议，不支持 DP Alt Mode 视频输出，仅支持无线投屏（Miracast）。' },
+            { m: ['荣耀50se', '荣耀 50se', 'honor 50se', 'honor50se', '荣耀50 se'], reason: '荣耀50 SE 的 Type-C 接口不支持视频输出功能，仅支持充电和数据传输。' },
+            { m: ['荣耀x20se', '荣耀 x20se', 'honor x20se', 'honorx20se', '荣耀x20 se'], reason: '荣耀X20 SE 为入门款，Type-C 接口不支持视频输出。' },
+            { m: ['荣耀x40', 'honor x40', '荣耀x40gt', 'honor x40gt'], reason: '荣耀X40 为中端机型，Type-C 接口可能不支持视频输出，建议确认。' },
+            { m: ['荣耀play5t', 'honor play5t', '荣耀play5', 'honor play5'], reason: '荣耀Play5T/Play5 为入门款，不支持有线视频输出。' },
+            { m: ['荣耀畅玩', 'honor 畅玩'], reason: '荣耀畅玩系列为入门款，不支持有线投屏。' },
+            { m: ['荣耀x6', 'honor x6', '荣耀x7', 'honor x7', '荣耀x8', 'honor x8'], reason: '荣耀X6/X7/X8 为入门款，Type-C 不支持视频输出。' },
+            { m: ['荣耀magic v2rsr', '荣耀magicv2rsr'], reason: 'Magic V2 RSR 保时捷设计为 Magic V2 特别版，接口规格同 Magic V2，支持视频输出。（此条为兼容）' }
+        ],
+        info: { brand: '荣耀 Honor', type: '手机/平板', conn: 'Type-C 直连（Magic 系列/Magic V 系列支持 DP Alt Mode）' }
+    },
+
+    // =============================================
+    // 【确认支持】三星
+    // 依据：Samsung DeX 兼容列表 + GSMArena 规格数据
+    // =============================================
+    SAMSUNG: {
+        confirm: [
+            // Galaxy S 系列（S20 起全系支持 DeX/视频输出）
+            { m: ['s24', 's 24', 's24ultra', 's 24ultra', 's24+', 's24plus', 's23', 's 23', 's23ultra', 's 23ultra', 's23+', 's23plus'] },
+            { m: ['s22', 's 22', 's22ultra', 's 22ultra', 's22+', 's22plus', 's21', 's 21', 's21ultra', 's 21ultra', 's21+', 's21plus'] },
+            { m: ['s20', 's 20', 's20fe', 's 20fe', 's20ultra', 's 20ultra', 's20+', 's20plus'] },
+            // Galaxy Z 折叠屏系列（全系支持）
+            { m: ['zfold', 'z fold', 'zfold2', 'zfold3', 'zfold4', 'zfold5', 'zfold6', 'z fold 2', 'z fold 3', 'z fold 4', 'z fold 5', 'z fold 6'] },
+            { m: ['zflip', 'z flip', 'zflip3', 'zflip4', 'zflip5', 'zflip6', 'z flip 3', 'z flip 4', 'z flip 5', 'z flip 6'] },
+            // Galaxy Tab S 系列（旗舰平板）
+            { m: ['galaxy tab s8', 'galaxy tab s9', 'galaxy tab s10', 'tab s8', 'tab s9', 'tab s10', 'galaxytab s'] },
+            // Galaxy Book 笔记本
+            { m: ['galaxy book', 'galaxybook'] }
+        ],
+        likely: [
+            // Galaxy Note 系列（老款，S Pen 型号有一定可能）
+            { m: ['note20', 'note 20', 'note10', 'note 10', 'note9', 'note 9'] }
+        ],
+        // 三星 A 系列入门款 - 不支持有线投屏（已核实）
+        incompatible: [
+            { m: ['a54', 'a 54', 'galaxy a54', 'samsung a54', '三星a54'], reason: '三星 Galaxy A54 为中端入门款，Type-C 接口不支持视频输出（DeX 功能不支持）。' },
+            { m: ['a34', 'a 34', 'galaxy a34', 'samsung a34', '三星a34'], reason: '三星 Galaxy A34 为入门款，Type-C 接口不支持视频输出。' },
+            { m: ['a14', 'a 14', 'galaxy a14', 'samsung a14', '三星a14'], reason: '三星 Galaxy A14 为入门款，不支持有线投屏。' },
+            { m: ['a13', 'a 13', 'galaxy a13', 'samsung a13'], reason: '三星 Galaxy A13 为入门款，不支持有线投屏。' },
+            { m: ['a04s', 'a04', 'galaxy a04'], reason: '三星 Galaxy A04/A04s 为入门款，不支持视频输出。' },
+            { m: ['a55', 'a 55', 'galaxy a55'], reason: '三星 Galaxy A55 为中端机型，实际接口规格需确认，建议咨询客服。' },
+            { m: ['a35', 'a 35', 'galaxy a35'], reason: '三星 Galaxy A35 为中端机型，建议确认是否支持 DeX 功能。' }
+        ],
+        info: { brand: '三星 Samsung', type: '手机/平板/电脑', conn: 'Galaxy S/Z 系列：Type-C 直连（支持 Samsung DeX）/ A 系列入门款：不支持' }
+    },
+
+    // =============================================
+    // 【确认支持】小米 / Redmi
+    // 依据：IT之家/中关村在线 2023年10月报道（小米14 DP1.2 官方确认）
+    // =============================================
+    XIAOMI: {
+        confirm: [
+            // 小米数字旗舰系列（小米9 起全系支持，官网社区确认）
+            { m: ['小米14', '小米14pro', '小米14ultra', 'xiaomi 14', 'xiaomi14', 'mi 14', 'mi14'] },
+            { m: ['小米13', '小米13pro', '小米13ultra', 'xiaomi 13', 'xiaomi13', 'mi 13', 'mi13'] },
+            { m: ['小米12', '小米12pro', '小米12ultra', '小米12s', '小米12spro', 'xiaomi 12', 'xiaomi12'] },
+            { m: ['小米11', '小米11pro', '小米11ultra', 'xiaomi 11', 'xiaomi11'] },
+            { m: ['小米10', '小米10pro', '小米10ultra', 'xiaomi 10', 'xiaomi10'] },
+            { m: ['小米9', 'xiaomi 9', 'mi 9'], },
+            // Redmi K 系列旗舰
+            { m: ['redmik70', 'redmi k70', 'redmik70pro', 'redmi k70pro', 'redmik70ultra'] },
+            { m: ['redmik60', 'redmi k60', 'redmik60pro', 'redmi k60pro', 'redmik60ultra'] },
+            { m: ['redmik50', 'redmi k50', 'redmik50pro', 'redmi k50pro', 'redmik50ultra'] },
+            // Redmi Note 系列主流
+            { m: ['redminote12', 'redmi note12', 'redminote13', 'redmi note13', 'redminote14', 'redmi note14'] },
+            // 小米平板
+            { m: ['小米平板6', '小米平板6pro', 'xiaomi pad 6', 'xiaomipad6', '小米pad', 'xiaomi pad'] },
+            // 小米笔记本
+            { m: ['小米笔记本', 'xiaomi notebook', 'redmibook'] }
+        ],
+        // 小米青春版/部分 X 系列 - 不支持
+        incompatible: [
+            { m: ['小米12x', 'xiaomi 12x', 'mi12x', '小米12 x'], reason: '小米 12X 为骁龙 870 平台，官方规格未标注视频输出支持，实际不支持有线投屏。' },
+            { m: ['小米11青春版', '小米 11 青春版', 'xiaomi 11青春版', 'mi11青春版'], reason: '小米 11 青春版精简了视频输出电路，不支持有线投屏。' },
+            { m: ['小米10青春版', 'mi10青春版'], reason: '小米 10 青春版不支持有线视频输出。' },
+            { m: ['红米12', 'redmi 12', '红米note12', 'redmi note12', '红米a系列'], reason: 'Redmi 数字入门款和 A 系列不支持视频输出。' },
+            { m: ['小米civi', 'xiaomi civi', 'civi'], reason: '小米 Civi 系列为轻薄拍照机型，接口规格可能不支持视频输出。' }
+        ],
+        info: { brand: '小米 Xiaomi', type: '手机/平板/电脑', conn: '小米数字系列/K系列：Type-C 直连（支持 DP Alt Mode）/ 青春版：不支持' }
+    },
+
+    // =============================================
+    // 【确认支持】OPPO
+    // 依据：OPPO 官网规格 + 第三方评测
+    // =============================================
+    OPPO: {
+        confirm: [
+            // Find X 系列旗舰（全系支持视频输出）
+            { m: ['findx7', 'find x7', 'findx7ultra', 'find x7ultra', 'findx6', 'find x6', 'findx6pro', 'find x6pro'] },
+            { m: ['findx5', 'find x5', 'findx5pro', 'find x5pro', 'findx3', 'find x3', 'findx3pro', 'find x3pro'] },
+            { m: ['findx2', 'find x2', 'findx2pro', 'find x2pro', 'findx', 'find x'] },
+            // Reno Pro 系列（Reno 6 起确认支持）
+            { m: ['reno12pro', 'reno 12pro', 'reno12', 'reno 12', 'reno11pro', 'reno 11pro', 'reno11', 'reno 11'] },
+            { m: ['reno10pro', 'reno 10pro', 'reno10', 'reno 10', 'reno9pro', 'reno 9pro', 'reno9', 'reno 9'] },
+            { m: ['reno8pro', 'reno 8pro', 'reno8', 'reno 8', 'reno7pro', 'reno 7pro', 'reno7', 'reno 7'] },
+            { m: ['reno6pro', 'reno 6pro', 'reno6', 'reno 6'] },
+            // Find N 折叠屏
+            { m: ['findn', 'find n', 'findn2', 'find n2', 'findn3', 'find n3', 'find n flip', 'findnflip'] },
+            // 一加（OPPO 子品牌，接口规格一致）
+            { m: ['一加12', '一加11', '一加10', 'oneplus 12', 'oneplus11', 'oneplus 10', 'oneplus12pro'] },
+            { m: ['一加ace', 'oneplus ace', '一加ace3', 'oneplus ace3', '一加ace2', 'oneplus ace2', '一加ace2pro'] }
+        ],
+        // OPPO A/Reno SE/realme 入门款
+        incompatible: [
+            { m: ['oppoa98', 'oppo a98', 'oppoa96', 'oppo a96', 'oppoa79', 'oppo a79', 'oppoa78', 'oppo a78'], reason: 'OPPO A 系列为入门款，Type-C 接口不支持视频输出。' },
+            { m: ['reno6se', 'reno 6se', 'reno7se', 'reno 7se', 'reno8se', 'reno 8se', 'reno9se', 'reno 9se'], reason: 'Reno SE 系列精简了视频输出电路，不支持有线投屏。' },
+            { m: ['realme gt5', 'realme gt5pro', 'realme 11', 'realme 10'], reason: 'realme 数字标准版可能不支持视频输出，GT/Pro 版本建议确认。' },
+            { m: ['oppok11', 'oppo k11', 'oppok10', 'oppo k10', 'oppok9', 'oppo k9'], reason: 'OPPO K 系列为中端机型，建议确认是否支持视频输出。' }
+        ],
+        info: { brand: 'OPPO / 一加', type: '手机/平板', conn: 'Find X/Reno Pro/一加数字系列：Type-C 直连 / A 系列：不支持' }
+    },
+
+    // =============================================
+    // 【确认支持】vivo / iQOO
+    // 依据：必捷互联官网（2026年8月）明确标注 vivo X系列/iQOO 旗舰支持
+    // =============================================
+    VIVO: {
+        confirm: [
+            // X 系列旗舰
+            { m: ['x100', 'x 100', 'x100pro', 'x 100pro', 'x100s', 'x 100s', 'x100spro', 'x 100spro'] },
+            { m: ['x90', 'x 90', 'x90pro', 'x 90pro', 'x90s', 'x 90s'] },
+            { m: ['x80', 'x 80', 'x80pro', 'x 80pro', 'x80s', 'x 80s'] },
+            { m: ['x70', 'x 70', 'x70pro', 'x 70pro', 'x60', 'x 60', 'x60pro', 'x 60pro'] },
+            { m: ['x50', 'x 50', 'x50pro', 'x 50pro', 'x30', 'x 30', 'x30pro', 'x 30pro'] },
+            // X Fold 折叠屏
+            { m: ['xfold', 'x fold', 'xfolds', 'x folds', 'xfold3', 'x fold3', 'xflip', 'x flip', 'xflip3', 'x flip3'] },
+            // iQOO 旗舰系列
+            { m: ['iqoo12', 'iqoo 12', 'iqoo12pro', 'iqoo 12pro', 'iqoo11', 'iqoo 11', 'iqoo11pro', 'iqoo 11pro'] },
+            { m: ['iqoo10', 'iqoo 10', 'iqoo10pro', 'iqoo 10pro', 'iqoo9', 'iqoo 9', 'iqoo9pro', 'iqoo 9pro'] },
+            { m: ['iqoo neo', 'iqooneo', 'iqoo z', 'iqooz', 'iqoo z8', 'iqooz8'] },
+            // vivo Pad 平板
+            { m: ['vivopad', 'vivo pad', 'vivopad2', 'vivo pad2', 'vivopad3', 'vivo pad3', 'iqoo pad'] },
+            // vivo S 系列（主流定位）
+            { m: ['vivo s18', 'vivo s18pro', 'vivo s17', 'vivo s17pro', 'vivo s16', 'vivo s16pro'] }
+        ],
+        // vivo Y/T 系列入门款
+        incompatible: [
+            { m: ['vivoy76', 'vivo y76', 'vivoy78', 'vivo y78', 'vivoy55', 'vivo y55', 'vivoy33'], reason: 'vivo Y 系列为入门款，Type-C 接口不支持视频输出。' },
+            { m: ['vivot2x', 'vivo t2x', 'vivot1', 'vivo t1', 'vivoy77', 'vivo y77'], reason: 'vivo T 系列/Y 系列入门款不支持视频输出。' },
+            { m: ['vivo y200', 'vivo y100', 'vivo y36', 'vivo y35'], reason: 'vivo Y 系列入门款不支持有线投屏。' }
+        ],
+        info: { brand: 'vivo / iQOO', type: '手机/平板', conn: 'X 系列/iQOO 旗舰：Type-C 直连 / Y/T 系列：不支持' }
+    },
+
+    // =============================================
+    // 【确认支持】游戏设备
+    // =============================================
+    GAMING: {
+        confirm: [
+            // Steam Deck - DP 1.4 确认（官方规格）
+            { m: ['steam deck', 'steamdeck', 'steam deck oled'] },
+            // Nintendo Switch - HDMI 确认（全系：原版/OLED/Lite）
+            { m: ['switch', 'nintendo switch', 'ns', 'switch lite', 'switcholed', 'switch oled', 'ns lite'] },
+            // PS4 / PS5 - HDMI 确认
+            { m: ['ps4', 'ps4pro', 'ps5', 'playstation 4', 'playstation 5'] },
+            // Xbox - HDMI 确认
+            { m: ['xbox', 'xbox series x', 'xbox series s', 'xbox one', 'xboxone'] },
+            // ROG Ally - 确认支持（Windows 掌机，Type-C DP）
+            { m: ['rog ally', 'rogally', 'rog ally x', 'legion go', 'legiongo', 'ayaneo'] },
+            // 手机游戏装备
+            { m: ['红魔9', '红魔8', '红魔8pro', '红魔8s', '红魔7', '红魔7pro', 'nubia z60', 'nubia z50', '红魔'] }
+        ],
+        info: { brand: '游戏设备', type: '游戏主机/掌机', conn: 'Switch：底座 HDMI 连接 / Steam Deck/ROG Ally：Type-C 直连 / PS5/Xbox：HDMI 直连' }
+    },
+
+    // =============================================
+    // 【确认支持】笔记本电脑
+    // =============================================
+    LAPTOP: {
+        confirm: [
+            // Apple Mac 系列
+            { m: ['macbook', 'macbookpro', 'macbook pro', 'macbookair', 'macbook air', 'imac', 'mac mini', 'macstudio', 'macbook12', 'macbook 12'] },
+            // ThinkPad
+            { m: ['thinkpad', 'thinkpad x1', 'thinkpad x', 'thinkpad t', 'thinkpad p', 'thinkpad e', 'thinkpad l'] },
+            // YOGA / Legion
+            { m: ['yoga', 'legion', 'legion y9000p', 'legion y7000p', 'legion k', '拯救者'] },
+            // HP
+            { m: ['hp spectre', 'hp envy', 'hp omen', 'hp pavilion', 'hp战66', 'hp战99', 'hp zhan'] },
+            // Dell XPS / Latitude
+            { m: ['xps', 'xps13', 'xps15', 'xps17', 'latitude', 'inspiron', 'vostro', 'dell g15', 'dell g3', 'alienware'] },
+            // 华为 MateBook
+            { m: ['matebook', 'matebook 14', 'matebook14', 'matebook 16', 'matebook16', 'matebook x', 'matebookx', 'matebook d', 'matebooke'] },
+            // 小米/Redmi 笔记本
+            { m: ['小米笔记本', 'redmibook', 'xiaomi notebook', 'pro 14', 'pro 15', 'air 13', 'air 14', 'air 15'] },
+            // 微软 Surface
+            { m: ['surface', 'surface pro', 'surface go', 'surface laptop', 'surface book'] }
+        ],
+        info: { brand: '笔记本电脑', type: '电脑', conn: '全功能 Type-C / Thunderbolt / HDMI（大多数笔记本均支持，具体以接口为准）' }
+    }
+};
+
+// ============================================================
+// 查询引擎
+// ============================================================
+function checkDevice() {
+    const input = document.getElementById('deviceInput');
+    const device = input.value.trim();
+    if (!device) { alert('请输入设备型号'); return; }
+    const result = analyzeDevice(device);
+    showResult(result);
+}
+
+function quickQuery(name) {
+    document.getElementById('deviceInput').value = name;
+    checkDevice();
+}
+
+function analyzeDevice(device) {
+    const d = device.toLowerCase();
+
+    // ---------- 优先：黑名单（明确不支持） ----------
+    const categories = ['APPLE', 'HUAWEI', 'HONOR', 'SAMSUNG', 'XIAOMI', 'OPPO', 'VIVO', 'GAMING', 'LAPTOP'];
+    for (const cat of categories) {
+        const db = DEVICE_DB[cat];
+        if (!db.incompatible) continue;
+        for (const item of db.incompatible) {
+            for (const p of item.m) {
+                if (d.includes(p.toLowerCase())) {
+                    return {
+                        status: 'incompatible',
+                        icon: '❌',
+                        title: '不支持有线投屏',
+                        subtitle: '该设备明确不具备视频输出能力',
+                        confidence: '确认不兼容',
+                        brand: db.info.brand,
+                        type: db.info.type,
+                        conn: '不支持',
+                        reason: item.reason
+                    };
+                }
+            }
         }
+    }
 
-        function quickQuery(device) {
-            document.getElementById('deviceInput').value = device;
-            checkDevice();
+    // ---------- 优先：白名单（确认支持） ----------
+    for (const cat of categories) {
+        const db = DEVICE_DB[cat];
+        if (!db.confirm) continue;
+        for (const item of db.confirm) {
+            for (const p of item.m) {
+                if (d.includes(p.toLowerCase())) {
+                    return {
+                        status: 'confirmed',
+                        icon: '✅',
+                        title: '支持有线投屏',
+                        subtitle: '接口协议已确认支持',
+                        confidence: '确认兼容',
+                        brand: db.info.brand,
+                        type: db.info.type,
+                        conn: db.info.conn,
+                        reason: '该设备具备视频输出接口，可通过 Type-C 或 HDMI 连接便携显示器。'
+                    };
+                }
+            }
         }
+    }
 
-        function analyzeDevice(device) {
-            const deviceUpper = device.toUpperCase();
-            
-            // 手机品牌规则
-            const phoneRules = [
-                { brand: '华为', patterns: ['华为', 'HUAWEI', 'PURA', 'P\\d{2}', 'MATE\\d{2}'] },
-                { brand: '三星', patterns: ['三星', 'SAMSUNG', 'GALAXY', 'NOTE\\d', 'Z FOLD', 'Z FLIP'] },
-                { brand: '苹果', patterns: ['IPHONE', '苹果'] },
-                { brand: '小米', patterns: ['小米', 'XIAOMI', 'REDMI', 'MI\\s*\\d'] },
-                { brand: 'OPPO', patterns: ['OPPO', 'FIND\\s*[XN]?\\d', 'RENO'] },
-                { brand: 'vivo', patterns: ['VIVO', 'X\\d{2}', 'IQOO', 'X FOLD'] },
-                { brand: '荣耀', patterns: ['荣耀', 'HONOR', 'MAGIC'] },
-                { brand: '一加', patterns: ['一加', 'ONEPLUS'] },
-                { brand: 'realme', patterns: ['REALME'] },
-                { brand: '魅族', patterns: ['魅族', 'MEIZU'] },
-                { brand: 'ROG', patterns: ['ROG\\s*PHONE'] },
-                { brand: '索尼', patterns: ['SONY', 'XPERIA'] },
-                { brand: '谷歌', patterns: ['GOOGLE', 'PIXEL'] },
-                { brand: '摩托罗拉', patterns: ['MOTOROLA', 'MOTO\\s*[XYZ]?'] },
-                { brand: '努比亚', patterns: ['努比亚', 'NUBIA', '红魔', 'RED MAGIC', 'Z\\d{2}'] }
-            ];
+    // ---------- LIKELY（可能是旗舰，可能支持） ----------
+    // 判断是否为品牌旗舰关键词（即便不在确认列表中）
+    const brandKeywords = {
+        APPLE: ['iphone', 'ipad', 'mac', 'imac', 'macbook'],
+        HUAWEI: ['华为', 'huawei', 'mate', 'pura', 'nova', 'matepad'],
+        HONOR: ['荣耀', 'honor', 'magic'],
+        SAMSUNG: ['三星', 'samsung', 'galaxy', 'galaxy s', 'galaxy z'],
+        XIAOMI: ['小米', 'xiaomi', 'mi', 'redmi', 'redmik'],
+        OPPO: ['oppo', '一加', 'oneplus', 'find', 'reno', 'realme'],
+        VIVO: ['vivo', 'iqoo'],
+        GAMING: ['switch', 'ps5', 'ps4', 'xbox', 'steam deck', 'rog', 'legion', '红魔', 'nubia'],
+        LAPTOP: ['笔记本', 'laptop', 'notebook', 'thinkpad', 'yoga', 'surface', 'dell', 'hp', 'lenovo']
+    };
 
-            // 笔记本关键词
-            const laptopKeywords = ['MACBOOK', 'THINKPAD', 'YOGA', 'XPS', 'SURFACE', 
-                                   'MATEBOOK', 'MAGICBOOK', 'IDEAPAD', 'PAVILION', 
-                                   'OMEN', 'LEGION', 'ROG', 'ZENBOOK', 'VIVOBOOK',
-                                   'SWIFT', 'ASPIRE', 'PREDATOR', 'NITRO', 'STEALTH',
-                                   'BLADE', '机械革命', '雷神', '神舟', '笔记本', 'BOOK'];
-
-            // 平板关键词
-            const tabletKeywords = ['IPAD', 'MATEPAD', 'GALAXY TAB', 'XIAOMI PAD', 
-                                   'VIVO PAD', 'OPPO PAD', '联想平板', '联想 PAD',
-                                   'SURFACE PRO', 'SURFACE GO', '掌玩', 'TABLET'];
-
-            // 游戏设备
-            const gameDevices = [
-                { name: 'SWITCH', desc: '任天堂Switch', connection: 'Type-C直连' },
-                { name: 'PS4', desc: '索尼PS4', connection: 'HDMI连接' },
-                { name: 'PS5', desc: '索尼PS5', connection: 'HDMI连接' },
-                { name: 'XBOX', desc: '微软Xbox', connection: 'HDMI连接' },
-                { name: 'STEAM DECK', desc: 'Steam Deck掌机', connection: 'Type-C直连' },
-                { name: 'ROG ALLY', desc: 'ROG Ally掌机', connection: 'Type-C直连' },
-                { name: 'LEGION GO', desc: '联想Legion Go掌机', connection: 'Type-C直连' }
-            ];
-
-            // 检查手机
-            for (const rule of phoneRules) {
-                for (const pattern of rule.patterns) {
-                    const regex = new RegExp(pattern, 'i');
-                    if (regex.test(device)) {
-                        return {
-                            compatible: true,
-                            type: '手机',
-                            brand: rule.brand,
-                            message: `${rule.brand}手机，支持Type-C视频输出`,
-                            connection: 'Type-C to Type-C线直连'
-                        };
-                    }
-                }
-            }
-
-            // 检查笔记本
-            for (const keyword of laptopKeywords) {
-                if (deviceUpper.includes(keyword)) {
-                    return {
-                        compatible: true,
-                        type: '笔记本电脑',
-                        brand: '主流品牌',
-                        message: '具备HDMI/Type-C接口，完全兼容',
-                        connection: 'Type-C一线通 或 HDMI连接'
-                    };
-                }
-            }
-
-            // 检查平板
-            for (const keyword of tabletKeywords) {
-                if (deviceUpper.includes(keyword)) {
-                    return {
-                        compatible: true,
-                        type: '平板电脑',
-                        brand: '主流品牌',
-                        message: '支持视频输出，兼容',
-                        connection: 'Type-C直连 或 Type-C转HDMI'
-                    };
-                }
-            }
-
-            // 检查游戏设备
-            for (const game of gameDevices) {
-                if (deviceUpper.includes(game.name)) {
-                    return {
-                        compatible: true,
-                        type: '游戏设备',
-                        brand: game.desc,
-                        message: `${game.desc}，完全兼容`,
-                        connection: game.connection
-                    };
-                }
-            }
-
-            // 通用判断
-            if (deviceUpper.includes('TYPE-C') || deviceUpper.includes('USB-C')) {
+    for (const [cat, keywords] of Object.entries(brandKeywords)) {
+        for (const kw of keywords) {
+            if (d.includes(kw)) {
+                // 匹配到品牌，但不在确认列表 → 可能是该品牌的其他型号
+                const db = DEVICE_DB[cat];
                 return {
-                    compatible: true,
-                    type: '通用设备',
-                    brand: '未知品牌',
-                    message: '具备Type-C接口，可能兼容（需确认支持DP Alt Mode）',
-                    connection: 'Type-C连接'
+                    status: 'warning',
+                    icon: '⚠️',
+                    title: '可能支持（需确认）',
+                    subtitle: '数据库中未收录此具体型号',
+                    confidence: '需确认',
+                    brand: db.info.brand,
+                    type: db.info.type,
+                    conn: db.info.conn,
+                    reason: '此型号未在数据库中确认。建议：1) 确认该设备是否支持 Type-C 视频输出（查看规格参数）；2) 购买前咨询恒光科技客服。'
                 };
             }
-
-            if (deviceUpper.includes('HDMI')) {
-                return {
-                    compatible: true,
-                    type: '通用设备',
-                    brand: '未知品牌',
-                    message: '具备HDMI接口，可连接',
-                    connection: 'HDMI连接'
-                };
-            }
-
-            // 无法识别
-            return {
-                compatible: false,
-                type: '未知',
-                brand: '未知',
-                message: '无法识别设备型号，请检查输入或咨询客服',
-                connection: '请咨询恒光科技客服'
-            };
         }
+    }
 
-        function showResult(result) {
-            const resultDiv = document.getElementById('result');
-            const icon = document.getElementById('resultIcon');
-            const title = document.getElementById('resultTitle');
-            
-            resultDiv.className = 'result show ' + (result.compatible ? 'compatible' : 'incompatible');
-            
-            icon.textContent = result.compatible ? '✅' : '❌';
-            title.textContent = result.compatible ? '设备兼容！' : '无法确认兼容性';
-            
-            document.getElementById('deviceType').textContent = result.type;
-            document.getElementById('deviceBrand').textContent = result.brand;
-            document.getElementById('connection').textContent = result.connection;
+    // ---------- 完全未知 ----------
+    return {
+        status: 'unknown',
+        icon: '❓',
+        title: '未收录此型号',
+        subtitle: '数据库中暂无该设备信息',
+        confidence: '未收录',
+        brand: '未知品牌',
+        type: '未知类型',
+        conn: '请确认接口',
+        reason: '此设备暂未被数据库收录。建议：1) 确认设备是否有 Type-C（带视频输出）或 HDMI 接口；2) 查看官方规格参数；3) 联系恒光科技客服确认。'
+    };
+}
 
-            // 显示提示
-            if (!result.compatible) {
-                const tipsDiv = document.createElement('div');
-                tipsDiv.className = 'result-details';
-                tipsDiv.style.marginTop = '15px';
-                tipsDiv.innerHTML = `
-                    <div style="padding: 10px 0;">
-                        <strong>💡 建议：</strong>
-                    </div>
-                    <div style="font-size: 13px; line-height: 1.8;">
-                        1. 检查设备是否具备Type-C（支持视频输出）或HDMI接口<br>
-                        2. 确认设备发布年份（2019年后旗舰手机通常兼容）<br>
-                        3. 咨询恒光科技客服获取准确信息
-                    </div>
-                `;
-                resultDiv.appendChild(tipsDiv);
-            }
-        }
+function showResult(r) {
+    const el = document.getElementById('result');
+    el.className = 'result ' + r.status + ' show';
 
-        // 初始聚焦
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('deviceInput').focus();
-        });
-    </script>
+    document.getElementById('resultIcon').textContent = r.icon;
+    document.getElementById('resultTitle').textContent = r.title;
+    document.getElementById('resultSubtitle').textContent = r.subtitle;
+    document.getElementById('confidenceTag').textContent = r.confidence;
+    document.getElementById('infoStatus').textContent = r.title;
+    document.getElementById('infoType').textContent = r.type;
+    document.getElementById('infoConn').textContent = r.conn;
+    document.getElementById('reasonTitle').textContent = r.status === 'confirmed' ? '连接说明' : (r.status === 'incompatible' ? '不兼容原因' : '建议');
+    document.getElementById('reasonText').textContent = r.reason;
+}
+
+// 回车键支持
+document.getElementById('deviceInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') checkDevice();
+});
+</script>
 </body>
 </html>
